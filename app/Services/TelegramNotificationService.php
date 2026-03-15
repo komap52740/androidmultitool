@@ -21,7 +21,7 @@ class TelegramNotificationService
             'Новый заказ UnlockRental',
             "Заказ: {$order->order_number}",
             "Товар: {$order->product->name}",
-            "Период: {$order->period->label()}",
+            "Период: {$order->periodLabel()}",
             "Сумма: {$order->amount} RUB",
             "Клиент: {$order->customer_name} <{$order->customer_email}>",
         ]);

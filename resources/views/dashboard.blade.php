@@ -32,7 +32,7 @@
                                 </div>
                                 <h3 class="text-2xl font-bold">{{ $order->product->name }}</h3>
                                 <p class="text-sm text-slate-300">
-                                    Период: {{ $order->period->label() }} · Сумма: {{ number_format($order->amount, 0, ',', ' ') }} RUB
+                                    Период: {{ $order->periodLabel() }} · Сумма: {{ number_format($order->amount, 0, ',', ' ') }} RUB
                                 </p>
                                 @if ($order->access_expires_at)
                                     <p class="text-sm text-slate-400">

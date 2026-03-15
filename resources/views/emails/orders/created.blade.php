@@ -3,7 +3,7 @@
 
 Заказ **{{ $order->order_number }}** на продукт **{{ $order->product->name }}** успешно создан.
 
-- Период аренды: **{{ $order->period->label() }}**
+- Период аренды: **{{ $order->periodLabel() }}**
 - Сумма к оплате: **{{ number_format($order->amount, 0, ',', ' ') }} RUB**
 - Получатель: **{{ $settings->payment_recipient_name ?: 'укажите в админке' }}**
 - Банк: **{{ $settings->payment_bank_name ?: 'укажите в админке' }}**

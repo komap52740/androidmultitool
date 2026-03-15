@@ -47,7 +47,7 @@ class AccountAllocator
         $account->forceFill([
             'status' => AccountStatus::Assigned,
             'assigned_to_order_id' => $order->id,
-            'expires_at' => $order->period->addToNow(),
+            'expires_at' => now()->addHours($order->periodDurationHours()),
         ])->save();
 
         return $account;

@@ -49,8 +49,8 @@
                             @foreach (\App\Enums\ProductPeriod::cases() as $period)
                                 <label class="product-card cursor-pointer p-5">
                                     <input type="radio" name="period" value="{{ $period->value }}" class="sr-only" @checked(old('period', $selectedPeriod ?: \App\Enums\ProductPeriod::Hours24->value) === $period->value)>
-                                    <p class="mono text-sm text-amber-200">{{ $period->value }}</p>
-                                    <p class="mt-2 text-xl font-bold">{{ $period->label() }}</p>
+                                    <p class="mono text-sm text-amber-200">Срок доступа</p>
+                                    <p class="mt-2 text-xl font-bold">{{ $product->labelForPeriod($period) }}</p>
                                     <p class="mt-2 text-sm text-slate-300">{{ number_format($product->priceForPeriod($period), 0, ',', ' ') }} RUB</p>
                                 </label>
                             @endforeach

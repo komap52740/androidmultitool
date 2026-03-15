@@ -54,6 +54,8 @@ class OrderController extends Controller
             'customer_name' => $validated['customer_name'],
             'customer_email' => $validated['customer_email'],
             'period' => $period,
+            'period_label' => $product->labelForPeriod($period),
+            'period_duration_hours' => $product->durationForPeriod($period),
             'amount' => $product->priceForPeriod($period),
             'status' => OrderStatus::Pending,
         ]);

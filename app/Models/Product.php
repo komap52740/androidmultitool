@@ -20,9 +20,13 @@ class Product extends Model
         'short_description',
         'description',
         'screenshots',
+        'duration_6_hours',
         'price_6_hours',
+        'duration_24_hours',
         'price_24_hours',
+        'duration_7_days',
         'price_7_days',
+        'duration_30_days',
         'price_30_days',
         'is_active',
         'sort_order',
@@ -32,6 +36,10 @@ class Product extends Model
     {
         return [
             'screenshots' => 'array',
+            'duration_6_hours' => 'integer',
+            'duration_24_hours' => 'integer',
+            'duration_7_days' => 'integer',
+            'duration_30_days' => 'integer',
             'is_active' => 'boolean',
         ];
     }
@@ -62,12 +70,34 @@ class Product extends Model
         return (int) $this->getAttribute($period->priceColumn());
     }
 
+    public function durationForPeriod(ProductPeriod|string $period): int
+    {
+        $period = is_string($period) ? ProductPeriod::from($period) : $period;
+
+        return max(1, (int) ($this->getAttribute($period->durationColumn()) ?: $period->durationInHours()));
+    }
+
+    public function labelForPeriod(ProductPeriod|string $period): string
+    {
+        return ProductPeriod::formatDurationLabel($this->durationForPeriod($period));
+    }
+
+    public function periodOptions(): array
+    {
+        return collect(ProductPeriod::cases())
+            ->mapWithKeys(fn (ProductPeriod $period): array => [
+                $period->value => $this->labelForPeriod($period),
+            ])
+            ->all();
+    }
+
     public function periodPrices(): array
     {
         return collect(ProductPeriod::cases())
             ->mapWithKeys(fn (ProductPeriod $period): array => [
                 $period->value => [
-                    'label' => $period->label(),
+                    'label' => $this->labelForPeriod($period),
+                    'duration_hours' => $this->durationForPeriod($period),
                     'price' => $this->priceForPeriod($period),
                 ],
             ])

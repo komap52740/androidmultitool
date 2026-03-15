@@ -74,7 +74,7 @@ class OrderResource extends Resource
                     ->maxLength(255),
                 Select::make('period')
                     ->label('Период аренды')
-                    ->options(ProductPeriod::options())
+                    ->options(fn (Get $get): array => Product::query()->find($get('product_id'))?->periodOptions() ?? ProductPeriod::options())
                     ->live()
                     ->required()
                     ->afterStateUpdated(function ($state, Set $set, Get $get): void {
@@ -87,6 +87,19 @@ class OrderResource extends Resource
                         if ($product) {
                             $set('amount', $product->priceForPeriod($state));
                         }
+                    }),
+                Placeholder::make('period_duration_preview')
+                    ->label('Срок доступа')
+                    ->content(function (Get $get, ?Order $record): string {
+                        if (filled($get('product_id')) && filled($get('period'))) {
+                            $product = Product::query()->find($get('product_id'));
+
+                            if ($product) {
+                                return $product->labelForPeriod($get('period'));
+                            }
+                        }
+
+                        return $record?->periodLabel() ?? 'Выберите продукт и период';
                     }),
                 TextInput::make('amount')
                     ->label('Сумма')
@@ -133,9 +146,9 @@ class OrderResource extends Resource
                 TextColumn::make('customer_email')
                     ->label('Email')
                     ->searchable(),
-                TextColumn::make('period')
+                TextColumn::make('period_label')
                     ->label('Период')
-                    ->formatStateUsing(fn ($state): string => $state instanceof ProductPeriod ? $state->label() : ProductPeriod::from($state)->label()),
+                    ->state(fn (Order $record): string => $record->periodLabel()),
                 TextColumn::make('amount')
                     ->label('Сумма')
                     ->formatStateUsing(fn (int $state): string => number_format($state, 0, ',', ' ') . ' RUB')

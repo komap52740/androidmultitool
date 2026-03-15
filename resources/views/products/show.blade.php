@@ -47,9 +47,9 @@
                         <div class="product-card p-6">
                             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                 <div>
-                                    <p class="mono text-sm text-amber-200">{{ $period->value }}</p>
-                                    <h2 class="mt-2 text-2xl font-bold">{{ $period->label() }}</h2>
-                                    <p class="mt-2 text-sm text-slate-300">Срок действия будет рассчитан с момента подтверждения оплаты. Ориентировочно до {{ now()->addHours($period->durationInHours())->format('d.m.Y H:i') }}.</p>
+                                    <p class="mono text-sm text-amber-200">Срок доступа</p>
+                                    <h2 class="mt-2 text-2xl font-bold">{{ $product->labelForPeriod($period) }}</h2>
+                                    <p class="mt-2 text-sm text-slate-300">Срок действия будет рассчитан с момента подтверждения оплаты. Ориентировочно до {{ now()->addHours($product->durationForPeriod($period))->format('d.m.Y H:i') }}.</p>
                                 </div>
                                 <div class="text-left sm:text-right">
                                     <p class="text-3xl font-extrabold">{{ number_format($product->priceForPeriod($period), 0, ',', ' ') }} RUB</p>

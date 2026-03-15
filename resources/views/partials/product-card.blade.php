@@ -14,7 +14,7 @@
 
         <div class="mt-6 flex flex-wrap gap-2">
             @foreach (\App\Enums\ProductPeriod::cases() as $period)
-                <span class="label-chip">{{ $period->label() }}</span>
+                <span class="label-chip">{{ $product->labelForPeriod($period) }}</span>
             @endforeach
         </div>
 

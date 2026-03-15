@@ -29,6 +29,8 @@ class OrderFactory extends Factory
             'customer_name' => fake()->name(),
             'customer_email' => fake()->safeEmail(),
             'period' => $period,
+            'period_label' => $period->label(),
+            'period_duration_hours' => $period->durationInHours(),
             'amount' => fake()->numberBetween(300, 3000),
             'status' => OrderStatus::Pending,
             'paid_at' => null,

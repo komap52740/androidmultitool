@@ -8,7 +8,7 @@
                             <span class="eyebrow">Заказ {{ $order->order_number }}</span>
                             <h1 class="mt-4 text-4xl font-extrabold">{{ $order->product->name }}</h1>
                             <p class="mt-4 text-base leading-8 text-slate-300">
-                                Период: {{ $order->period->label() }} · Сумма: {{ number_format($order->amount, 0, ',', ' ') }} RUB
+                                Период: {{ $order->periodLabel() }} · Сумма: {{ number_format($order->amount, 0, ',', ' ') }} RUB
                             </p>
                         </div>
                         <span class="status-pill {{ $order->status->value === 'completed' ? 'bg-emerald-400/15 text-emerald-200' : 'bg-amber-400/15 text-amber-200' }}">

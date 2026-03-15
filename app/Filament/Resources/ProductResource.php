@@ -4,7 +4,6 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\ProductResource\Pages;
 use App\Models\Product;
-use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
@@ -77,30 +76,71 @@ class ProductResource extends Resource
                             ->label('Активен')
                             ->default(true),
                     ]),
-                Section::make('Цены в рублях')
+                Section::make('Тарифы и сроки')
+                    ->description('Для каждого варианта можно отдельно задать длительность в часах и цену. Например: 6, 24, 168 или 720 часов.')
                     ->schema([
                         Grid::make(4)
                             ->schema([
-                                TextInput::make('price_6_hours')
-                                    ->label('6 часов')
-                                    ->numeric()
-                                    ->required()
-                                    ->prefix('RUB'),
-                                TextInput::make('price_24_hours')
-                                    ->label('24 часа')
-                                    ->numeric()
-                                    ->required()
-                                    ->prefix('RUB'),
-                                TextInput::make('price_7_days')
-                                    ->label('7 дней')
-                                    ->numeric()
-                                    ->required()
-                                    ->prefix('RUB'),
-                                TextInput::make('price_30_days')
-                                    ->label('30 дней')
-                                    ->numeric()
-                                    ->required()
-                                    ->prefix('RUB'),
+                                Grid::make(1)
+                                    ->schema([
+                                        TextInput::make('duration_6_hours')
+                                            ->label('Вариант 1, часов')
+                                            ->numeric()
+                                            ->integer()
+                                            ->minValue(1)
+                                            ->required()
+                                            ->suffix('ч'),
+                                        TextInput::make('price_6_hours')
+                                            ->label('Цена 1')
+                                            ->numeric()
+                                            ->required()
+                                            ->prefix('RUB'),
+                                    ]),
+                                Grid::make(1)
+                                    ->schema([
+                                        TextInput::make('duration_24_hours')
+                                            ->label('Вариант 2, часов')
+                                            ->numeric()
+                                            ->integer()
+                                            ->minValue(1)
+                                            ->required()
+                                            ->suffix('ч'),
+                                        TextInput::make('price_24_hours')
+                                            ->label('Цена 2')
+                                            ->numeric()
+                                            ->required()
+                                            ->prefix('RUB'),
+                                    ]),
+                                Grid::make(1)
+                                    ->schema([
+                                        TextInput::make('duration_7_days')
+                                            ->label('Вариант 3, часов')
+                                            ->numeric()
+                                            ->integer()
+                                            ->minValue(1)
+                                            ->required()
+                                            ->suffix('ч'),
+                                        TextInput::make('price_7_days')
+                                            ->label('Цена 3')
+                                            ->numeric()
+                                            ->required()
+                                            ->prefix('RUB'),
+                                    ]),
+                                Grid::make(1)
+                                    ->schema([
+                                        TextInput::make('duration_30_days')
+                                            ->label('Вариант 4, часов')
+                                            ->numeric()
+                                            ->integer()
+                                            ->minValue(1)
+                                            ->required()
+                                            ->suffix('ч'),
+                                        TextInput::make('price_30_days')
+                                            ->label('Цена 4')
+                                            ->numeric()
+                                            ->required()
+                                            ->prefix('RUB'),
+                                    ]),
                             ]),
                         TextInput::make('sort_order')
                             ->label('Порядок сортировки')
@@ -124,7 +164,7 @@ class ProductResource extends Resource
                     ->copyable()
                     ->toggleable(),
                 TextColumn::make('price_24_hours')
-                    ->label('24 часа')
+                    ->label('Цена 2')
                     ->formatStateUsing(fn (int $state): string => number_format($state, 0, ',', ' ') . ' RUB')
                     ->sortable(),
                 TextColumn::make('accounts_count')
