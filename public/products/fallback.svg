@@ -1,0 +1,9 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="48" fill="#0F172A"/>
+  <rect x="120" y="120" width="960" height="660" rx="40" fill="#020617" stroke="#334155" stroke-width="2"/>
+  <rect x="176" y="180" width="320" height="52" rx="16" fill="#111827"/>
+  <rect x="176" y="268" width="240" height="22" rx="11" fill="#475569"/>
+  <rect x="176" y="322" width="848" height="308" rx="28" fill="#111827"/>
+  <text x="176" y="218" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="40" font-weight="700">UnlockRental</text>
+  <text x="176" y="712" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="34">Скриншот будет добавлен из админки Filament</text>
+</svg>
