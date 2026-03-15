@@ -63,7 +63,7 @@ class AccountResource extends Resource
                         TextInput::make('assigned_to_order_id')
                             ->label('ID заказа')
                             ->numeric()
-                            ->helperText('Обычно заполняется автоматически при подтверждении оплаты.'),
+                            ->helperText('Обычно поле заполняется после подтверждения оплаты.'),
                         DateTimePicker::make('expires_at')
                             ->label('Действует до')
                             ->seconds(false),

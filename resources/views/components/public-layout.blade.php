@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ $title ?? config('app.name') }}</title>
-        <meta name="description" content="{{ $description ?? 'Аренда аккаунтов для сервисных программ по ремонту телефонов. Ручная оплата, фиксированные периоды доступа и выдача после подтверждения заказа.' }}">
+        <meta name="description" content="{{ $description ?? 'Аренда аккаунтов для сервисных программ. Ручная оплата, фиксированные сроки доступа и выдача после подтверждения платежа.' }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
@@ -56,7 +56,7 @@
                     <div>
                         <x-application-logo class="text-2xl" />
                         <p class="mt-4 max-w-xl text-sm leading-7 text-slate-400">
-                            Сервис аренды аккаунтов для профильного софта сервисных центров. Оплата принимается вручную, доступ выдаётся после проверки платежа.
+                            Аренда аккаунтов для сервисного софта. Оплата принимается переводом, доступ выдаётся после подтверждения платежа.
                         </p>
                     </div>
 

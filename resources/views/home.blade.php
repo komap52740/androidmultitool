@@ -2,12 +2,12 @@
     <section class="section-shell py-16 lg:py-24">
         <div class="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <div>
-                <span class="eyebrow">Ручная оплата • готовый пул аккаунтов</span>
+                <span class="eyebrow">Ручная оплата • готовые аккаунты</span>
                 <h1 class="hero-title mt-6">
-                    Аренда аккаунтов для сервисных программ по ремонту телефонов.
+                    Доступ к сервисным программам на нужный срок.
                 </h1>
                 <p class="hero-subtitle mt-6 max-w-2xl">
-                    UnlockRental рассчитан на мастерские и сервисные центры, которым нужен доступ к профильному ПО на ограниченный срок. Заказ оформляется на сайте, оплата принимается переводом по реквизитам, после подтверждения система закрепляет за заказом свободный аккаунт.
+                    Сервис для мастерских и сервисных центров. Клиент оформляет заказ на сайте, оплачивает его по реквизитам и после подтверждения получает данные для входа на email.
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-4">
@@ -32,19 +32,19 @@
             </div>
 
             <div class="glass-panel p-8">
-                <p class="mono text-sm uppercase tracking-[0.2em] text-amber-200">Как устроена работа</p>
+                <p class="mono text-sm uppercase tracking-[0.2em] text-amber-200">Что важно</p>
                 <div class="mt-6 grid gap-4">
                     <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-5">
-                        <p class="text-lg font-semibold">Аккаунты хранятся в базе заранее</p>
-                        <p class="mt-2 text-sm leading-7 text-slate-300">Администратор заранее загружает логины и пароли по каждому продукту. После подтверждения заказа система назначает первый свободный аккаунт.</p>
+                        <p class="text-lg font-semibold">Аккаунты загружаются заранее</p>
+                        <p class="mt-2 text-sm leading-7 text-slate-300">По каждому продукту хранится свой пул логинов и паролей. После подтверждения оплаты заказ получает свободный аккаунт из базы.</p>
                     </div>
                     <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-5">
-                        <p class="text-lg font-semibold">Реквизиты меняются в админке</p>
-                        <p class="mt-2 text-sm leading-7 text-slate-300">Номер карты, ФИО, банк, СБП и комментарий к переводу редактируются через Filament, без правок в коде.</p>
+                        <p class="text-lg font-semibold">Реквизиты настраиваются в админке</p>
+                        <p class="mt-2 text-sm leading-7 text-slate-300">Карта, ФИО, банк, СБП и комментарий к переводу меняются в Filament без ручного редактирования проекта.</p>
                     </div>
                     <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-5">
-                        <p class="text-lg font-semibold">Есть API для проверки доступа</p>
-                        <p class="mt-2 text-sm leading-7 text-slate-300">Внешнее приложение может проверить активность аккаунта через `/api/license/check` и получить срок действия лицензии.</p>
+                        <p class="text-lg font-semibold">Проверка доступа через API</p>
+                        <p class="mt-2 text-sm leading-7 text-slate-300">Внешняя программа может проверить статус аккаунта и срок действия лицензии через `/api/license/check`.</p>
                     </div>
                 </div>
             </div>
@@ -56,7 +56,7 @@
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                     <span class="eyebrow">Каталог</span>
-                    <h2 class="mt-4 text-3xl font-bold">Основные позиции</h2>
+                    <h2 class="mt-4 text-3xl font-bold">Каталог программ</h2>
                 </div>
                 <a href="{{ route('products.index') }}" class="cta-secondary">Перейти в каталог</a>
             </div>
@@ -73,18 +73,18 @@
         <div class="grid gap-6 lg:grid-cols-3">
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">01</p>
-                <h3 class="mt-4 text-2xl font-bold">Оформление заказа</h3>
-                <p class="mt-3 text-sm leading-7 text-slate-300">Клиент выбирает продукт, период доступа и оставляет контактный email.</p>
+                <h3 class="mt-4 text-2xl font-bold">Заказ</h3>
+                <p class="mt-3 text-sm leading-7 text-slate-300">Покупатель выбирает программу, срок аренды и оставляет email для получения доступа.</p>
             </div>
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">02</p>
-                <h3 class="mt-4 text-2xl font-bold">Оплата по реквизитам</h3>
-                <p class="mt-3 text-sm leading-7 text-slate-300">После создания заказа отображаются сумма, реквизиты и контакт Telegram для отправки чека.</p>
+                <h3 class="mt-4 text-2xl font-bold">Оплата</h3>
+                <p class="mt-3 text-sm leading-7 text-slate-300">После оформления заказа показываются сумма, реквизиты и Telegram для отправки чека.</p>
             </div>
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">03</p>
-                <h3 class="mt-4 text-2xl font-bold">Выдача доступа</h3>
-                <p class="mt-3 text-sm leading-7 text-slate-300">После подтверждения оплаты заказ получает свободный аккаунт, а данные для входа отправляются на email покупателя.</p>
+                <h3 class="mt-4 text-2xl font-bold">Выдача</h3>
+                <p class="mt-3 text-sm leading-7 text-slate-300">После подтверждения платежа данные для входа уходят на email, а заказ получает закреплённый аккаунт.</p>
             </div>
         </div>
     </section>

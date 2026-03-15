@@ -76,22 +76,22 @@ class ProductResource extends Resource
                             ->label('Активен')
                             ->default(true),
                     ]),
-                Section::make('Тарифы и сроки')
-                    ->description('Для каждого варианта можно отдельно задать длительность в часах и цену. Например: 6, 24, 168 или 720 часов.')
+                Section::make('Слоты аренды')
+                    ->description('Для каждого слота указывается срок в часах и стоимость. На сайте срок будет показан как часы или дни автоматически.')
                     ->schema([
                         Grid::make(4)
                             ->schema([
                                 Grid::make(1)
                                     ->schema([
                                         TextInput::make('duration_6_hours')
-                                            ->label('Вариант 1, часов')
+                                            ->label('Слот 1: срок')
                                             ->numeric()
                                             ->integer()
                                             ->minValue(1)
                                             ->required()
                                             ->suffix('ч'),
                                         TextInput::make('price_6_hours')
-                                            ->label('Цена 1')
+                                            ->label('Слот 1: цена')
                                             ->numeric()
                                             ->required()
                                             ->prefix('RUB'),
@@ -99,14 +99,14 @@ class ProductResource extends Resource
                                 Grid::make(1)
                                     ->schema([
                                         TextInput::make('duration_24_hours')
-                                            ->label('Вариант 2, часов')
+                                            ->label('Слот 2: срок')
                                             ->numeric()
                                             ->integer()
                                             ->minValue(1)
                                             ->required()
                                             ->suffix('ч'),
                                         TextInput::make('price_24_hours')
-                                            ->label('Цена 2')
+                                            ->label('Слот 2: цена')
                                             ->numeric()
                                             ->required()
                                             ->prefix('RUB'),
@@ -114,14 +114,14 @@ class ProductResource extends Resource
                                 Grid::make(1)
                                     ->schema([
                                         TextInput::make('duration_7_days')
-                                            ->label('Вариант 3, часов')
+                                            ->label('Слот 3: срок')
                                             ->numeric()
                                             ->integer()
                                             ->minValue(1)
                                             ->required()
                                             ->suffix('ч'),
                                         TextInput::make('price_7_days')
-                                            ->label('Цена 3')
+                                            ->label('Слот 3: цена')
                                             ->numeric()
                                             ->required()
                                             ->prefix('RUB'),
@@ -129,14 +129,14 @@ class ProductResource extends Resource
                                 Grid::make(1)
                                     ->schema([
                                         TextInput::make('duration_30_days')
-                                            ->label('Вариант 4, часов')
+                                            ->label('Слот 4: срок')
                                             ->numeric()
                                             ->integer()
                                             ->minValue(1)
                                             ->required()
                                             ->suffix('ч'),
                                         TextInput::make('price_30_days')
-                                            ->label('Цена 4')
+                                            ->label('Слот 4: цена')
                                             ->numeric()
                                             ->required()
                                             ->prefix('RUB'),
@@ -163,8 +163,16 @@ class ProductResource extends Resource
                     ->label('URL')
                     ->copyable()
                     ->toggleable(),
-                TextColumn::make('price_24_hours')
-                    ->label('Цена 2')
+                TextColumn::make('price_6_hours')
+                    ->label('Цена от')
+                    ->state(function (Product $record): int {
+                        return min([
+                            $record->price_6_hours,
+                            $record->price_24_hours,
+                            $record->price_7_days,
+                            $record->price_30_days,
+                        ]);
+                    })
                     ->formatStateUsing(fn (int $state): string => number_format($state, 0, ',', ' ') . ' RUB')
                     ->sortable(),
                 TextColumn::make('accounts_count')

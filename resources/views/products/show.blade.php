@@ -31,14 +31,14 @@
 
             <div class="space-y-6">
                 <div class="glass-panel p-7">
-                    <span class="eyebrow">Доступ по заказу</span>
+                    <span class="eyebrow">Условия заказа</span>
                     <h1 class="mt-4 text-4xl font-extrabold">{{ $product->name }}</h1>
                     <p class="mt-4 text-base leading-8 text-slate-300">{{ $product->short_description }}</p>
 
                     <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="label-chip">Выдача на email</span>
-                        <span class="label-chip">Telegram для чеков</span>
-                        <span class="label-chip">Ручная оплата</span>
+                        <span class="label-chip">Данные на email</span>
+                        <span class="label-chip">Чек в Telegram</span>
+                        <span class="label-chip">Оплата переводом</span>
                     </div>
                 </div>
 
@@ -47,14 +47,14 @@
                         <div class="product-card p-6">
                             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                 <div>
-                                    <p class="mono text-sm text-amber-200">Срок доступа</p>
+                                    <p class="mono text-sm text-amber-200">Период аренды</p>
                                     <h2 class="mt-2 text-2xl font-bold">{{ $product->labelForPeriod($period) }}</h2>
-                                    <p class="mt-2 text-sm text-slate-300">Срок действия будет рассчитан с момента подтверждения оплаты. Ориентировочно до {{ now()->addHours($product->durationForPeriod($period))->format('d.m.Y H:i') }}.</p>
+                                    <p class="mt-2 text-sm text-slate-300">Срок начнётся после подтверждения оплаты. Ориентировочно до {{ now()->addHours($product->durationForPeriod($period))->format('d.m.Y H:i') }}.</p>
                                 </div>
                                 <div class="text-left sm:text-right">
                                     <p class="text-3xl font-extrabold">{{ number_format($product->priceForPeriod($period), 0, ',', ' ') }} RUB</p>
                                     <a href="{{ route('orders.create', ['product' => $product->slug, 'period' => $period->value]) }}" class="cta-primary mt-4">
-                                        Оформить
+                                        Заказать
                                     </a>
                                 </div>
                             </div>
