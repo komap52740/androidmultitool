@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ $title ?? config('app.name') }}</title>
-        <meta name="description" content="{{ $description ?? 'Аренда сервисных программ для ремонта телефонов с ручной оплатой и автоматической выдачей аккаунта после подтверждения.' }}">
+        <meta name="description" content="{{ $description ?? 'Аренда аккаунтов для сервисных программ по ремонту телефонов. Ручная оплата, фиксированные периоды доступа и выдача после подтверждения заказа.' }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
@@ -56,14 +56,14 @@
                     <div>
                         <x-application-logo class="text-2xl" />
                         <p class="mt-4 max-w-xl text-sm leading-7 text-slate-400">
-                            Аренда предзагруженных аккаунтов для сервисных программ по ремонту телефонов. Без автоматической оплаты: клиент переводит деньги вручную и получает доступ сразу после подтверждения.
+                            Сервис аренды аккаунтов для профильного софта сервисных центров. Оплата принимается вручную, доступ выдаётся после проверки платежа.
                         </p>
                     </div>
 
                     <div class="grid gap-3 text-sm text-slate-300">
                         <p>Telegram для чеков: <span class="font-semibold text-white">{{ $settings->telegram_contact ?? '@unlockrental' }}</span></p>
                         <p>Email поддержки: <span class="font-semibold text-white">{{ $settings->support_email ?? 'support@unlockrental.ru' }}</span></p>
-                        <p>Ручная оплата: СБП / карта</p>
+                        <p>Оплата: СБП / карта</p>
                     </div>
                 </div>
             </footer>

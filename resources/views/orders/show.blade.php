@@ -37,7 +37,7 @@
                             </div>
                         </div>
                         <p class="mt-5 text-sm leading-7 text-slate-300">
-                            Доступ активен до {{ $order->access_expires_at?->format('d.m.Y H:i') }}. Проверка лицензии доступна через API `/api/license/check`.
+                            Доступ активен до {{ $order->access_expires_at?->format('d.m.Y H:i') }}. Проверка статуса лицензии доступна через API `/api/license/check`.
                         </p>
                     </div>
                 @endif
@@ -62,7 +62,7 @@
                                 <p class="mt-2 text-sm text-slate-400">{{ $settings->sbp_phone ?: 'СБП не указан' }}</p>
                             </div>
                             <div class="rounded-3xl border border-amber-300/20 bg-amber-400/10 p-5 text-amber-50">
-                                Переведи деньги и пришли чек в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.
+                                Переведите оплату и отправьте чек в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.
                                 @if ($settings->payment_comment)
                                     <div class="mt-2 text-sm text-amber-100/90">Комментарий к переводу: {{ $settings->payment_comment }}</div>
                                 @endif
@@ -74,7 +74,7 @@
                         <span class="eyebrow">Статус</span>
                         <h2 class="mt-4 text-2xl font-bold">Оплата подтверждена</h2>
                         <p class="mt-4 text-sm leading-7 text-slate-300">
-                            Аккаунт уже закреплён за заказом. Если письмо не пришло, проверьте спам или напишите в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.
+                            Аккаунт закреплён за этим заказом. Если письмо не пришло, проверьте папку со спамом или напишите в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.
                         </p>
                     </div>
                 @endif

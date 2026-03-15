@@ -13,12 +13,12 @@
                 </div>
 
                 <div class="glass-panel p-6">
-                    <h2 class="text-2xl font-bold">Что будет после создания заказа</h2>
+                    <h2 class="text-2xl font-bold">Порядок работы</h2>
                     <ol class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
-                        <li>1. Сервис покажет номер заказа, сумму и реквизиты для перевода.</li>
-                        <li>2. Клиент оплачивает заказ по СБП или карте.</li>
-                        <li>3. Чек отправляется в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.</li>
-                        <li>4. После подтверждения оплаты аккаунт автоматически выдаётся на email.</li>
+                        <li>1. После оформления появятся номер заказа, сумма и реквизиты для перевода.</li>
+                        <li>2. Оплата принимается по СБП или на карту.</li>
+                        <li>3. Чек нужно отправить в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.</li>
+                        <li>4. После подтверждения оплаты данные для входа придут на указанный email.</li>
                     </ol>
                 </div>
             </div>
@@ -61,7 +61,7 @@
                     </div>
 
                     <div class="rounded-3xl border border-amber-300/20 bg-amber-400/10 p-5 text-sm leading-7 text-amber-50">
-                        Реквизиты отобразятся сразу после создания заказа. Оплата проходит только вручную, без платёжного шлюза.
+                        Реквизиты появятся сразу после создания заказа. Онлайн-эквайринг не используется, перевод выполняется вручную.
                     </div>
 
                     <button type="submit" class="cta-primary w-full">

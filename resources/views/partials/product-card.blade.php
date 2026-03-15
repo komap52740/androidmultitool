@@ -19,8 +19,8 @@
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
-            <a href="{{ route('products.show', $product->slug) }}" class="cta-primary">Открыть товар</a>
-            <a href="{{ route('orders.create', ['product' => $product->slug, 'period' => \App\Enums\ProductPeriod::Hours6->value]) }}" class="cta-secondary">Купить сейчас</a>
+            <a href="{{ route('products.show', $product->slug) }}" class="cta-primary">Подробнее</a>
+            <a href="{{ route('orders.create', ['product' => $product->slug, 'period' => \App\Enums\ProductPeriod::Hours6->value]) }}" class="cta-secondary">Оформить заказ</a>
         </div>
     </div>
 </article>

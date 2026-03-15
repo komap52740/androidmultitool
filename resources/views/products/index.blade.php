@@ -3,9 +3,9 @@
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
                 <span class="eyebrow">Каталог программ</span>
-                <h1 class="mt-4 text-4xl font-extrabold text-white">Выберите сервисный инструмент под нужную задачу</h1>
+                <h1 class="mt-4 text-4xl font-extrabold text-white">Каталог доступных программ</h1>
                 <p class="mt-4 max-w-2xl text-base leading-8 text-slate-300">
-                    Все позиции доступны по почасовой и помесячной аренде. После подтверждения оплаты система автоматически привяжет к заказу первый свободный аккаунт.
+                    Для каждой позиции доступны фиксированные периоды аренды. После подтверждения оплаты заказу назначается свободный аккаунт из базы.
                 </p>
             </div>
         </div>

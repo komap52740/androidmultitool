@@ -31,12 +31,12 @@
 
             <div class="space-y-6">
                 <div class="glass-panel p-7">
-                    <span class="eyebrow">Готовый аккаунт</span>
+                    <span class="eyebrow">Доступ по заказу</span>
                     <h1 class="mt-4 text-4xl font-extrabold">{{ $product->name }}</h1>
                     <p class="mt-4 text-base leading-8 text-slate-300">{{ $product->short_description }}</p>
 
                     <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="label-chip">Email-выдача</span>
+                        <span class="label-chip">Выдача на email</span>
                         <span class="label-chip">Telegram для чеков</span>
                         <span class="label-chip">Ручная оплата</span>
                     </div>
@@ -49,12 +49,12 @@
                                 <div>
                                     <p class="mono text-sm text-amber-200">{{ $period->value }}</p>
                                     <h2 class="mt-2 text-2xl font-bold">{{ $period->label() }}</h2>
-                                    <p class="mt-2 text-sm text-slate-300">Аккаунт будет активен до {{ now()->addHours($period->durationInHours())->format('d.m.Y H:i') }} после подтверждения оплаты.</p>
+                                    <p class="mt-2 text-sm text-slate-300">Срок действия будет рассчитан с момента подтверждения оплаты. Ориентировочно до {{ now()->addHours($period->durationInHours())->format('d.m.Y H:i') }}.</p>
                                 </div>
                                 <div class="text-left sm:text-right">
                                     <p class="text-3xl font-extrabold">{{ number_format($product->priceForPeriod($period), 0, ',', ' ') }} RUB</p>
                                     <a href="{{ route('orders.create', ['product' => $product->slug, 'period' => $period->value]) }}" class="cta-primary mt-4">
-                                        Купить
+                                        Оформить
                                     </a>
                                 </div>
                             </div>
