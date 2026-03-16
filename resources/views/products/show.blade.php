@@ -40,6 +40,21 @@
                         <span class="label-chip">Чек в Telegram</span>
                         <span class="label-chip">Оплата переводом</span>
                     </div>
+
+                    <div class="mt-6 summary-stack">
+                        <div class="summary-row">
+                            <span class="summary-label">Стоимость</span>
+                            <span class="summary-value">от {{ number_format($product->lowestPrice(), 0, ',', ' ') }} RUB</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Варианты срока</span>
+                            <span class="summary-value">{{ $product->orderedSlots()->count() }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Куда отправить чек</span>
+                            <span class="summary-value">{{ $settings->telegram_contact ?: '@unlockrental' }}</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid gap-4">
@@ -50,6 +65,7 @@
                                     <p class="mono text-sm text-amber-200">Период аренды</p>
                                     <h2 class="mt-2 text-2xl font-bold">{{ $slot->label() }}</h2>
                                     <p class="mt-2 text-sm text-slate-300">Срок начнётся после подтверждения оплаты. Ориентировочно до {{ $slot->expiresAt()->format('d.m.Y H:i') }}.</p>
+                                    <p class="mt-3 text-sm text-slate-400">После подтверждения на email придут логин, пароль и срок действия доступа.</p>
                                 </div>
                                 <div class="text-left sm:text-right">
                                     <p class="text-3xl font-extrabold">{{ number_format($slot->price, 0, ',', ' ') }} RUB</p>
@@ -60,6 +76,15 @@
                             </div>
                         </div>
                     @endforeach
+                </div>
+
+                <div class="muted-panel">
+                    <p class="text-lg font-semibold text-white">Как проходит покупка</p>
+                    <div class="mt-4 grid gap-3 text-sm leading-7 text-slate-300 sm:grid-cols-3">
+                        <p>1. Выберите срок и оформите заказ на сайте.</p>
+                        <p>2. Оплатите сумму по реквизитам и отправьте чек.</p>
+                        <p>3. После подтверждения доступ придёт на email.</p>
+                    </div>
                 </div>
             </div>
         </div>

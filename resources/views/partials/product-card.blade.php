@@ -19,6 +19,11 @@
             @endforeach
         </div>
 
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400">
+            <span>{{ $product->orderedSlots()->count() }} вариантов срока</span>
+            <span>Выдача после подтверждения оплаты</span>
+        </div>
+
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('products.show', $product->slug) }}" class="cta-primary">Подробнее</a>
             @if ($firstSlot)
