@@ -71,8 +71,8 @@
                         ])>
                             <div class="order-stage-index">02</div>
                             <div>
-                                <p class="font-semibold text-white">Ожидание подтверждения оплаты</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После отправки чека администратор подтверждает перевод и закрепляет аккаунт за заказом.</p>
+                                <p class="font-semibold text-white">Проверка платежа</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После отправки чека мы отметим перевод, и доступ откроется для этого заказа.</p>
                             </div>
                         </div>
                         <div @class([
@@ -138,7 +138,7 @@
                         <span class="eyebrow">Ожидание выдачи</span>
                         <h2 class="mt-4 text-3xl font-extrabold">Данные для входа появятся здесь</h2>
                         <p class="mt-4 text-sm leading-7 text-slate-300">
-                            После подтверждения оплаты эта страница обновится автоматически. Здесь будут показаны логин, пароль и срок действия доступа. Те же данные отправятся на email {{ $order->customer_email }}.
+                            Когда платеж будет отмечен, эта страница обновится автоматически. Здесь появятся логин, пароль и срок действия доступа. Те же данные отправятся на email {{ $order->customer_email }}.
                         </p>
                     </div>
                 @endif
@@ -172,7 +172,7 @@
                                 <div class="flex items-center justify-between gap-3">
                                     <div>
                                         <p class="text-sm text-slate-400">Номер карты</p>
-                                        <p class="mono mt-2 text-lg text-white">{{ $settings->payment_card_number ?: 'Не заполнено в админке' }}</p>
+                                        <p class="mono mt-2 text-lg text-white">{{ $settings->payment_card_number ?: 'Реквизиты скоро появятся' }}</p>
                                     </div>
                                     @if ($settings->payment_card_number)
                                         <button type="button" class="label-chip" @click="copy(@js($settings->payment_card_number), 'номер карты')">Копировать</button>
@@ -208,7 +208,7 @@
                             </div>
                             <div class="step-card">
                                 <p class="mono text-sm text-amber-200">Шаг 3</p>
-                                <p class="mt-2 text-white">После подтверждения доступ появится на этой странице автоматически.</p>
+                                <p class="mt-2 text-white">После проверки платежа доступ появится на этой странице автоматически.</p>
                             </div>
                         </div>
 
@@ -216,7 +216,7 @@
                             @if ($settings->payment_comment)
                                 <p>Комментарий к переводу: {{ $settings->payment_comment }}</p>
                             @else
-                                <p>После оплаты отправьте чек без задержки, чтобы заказ быстрее подтвердили.</p>
+                                <p>После оплаты отправьте чек, чтобы мы быстрее отметили перевод.</p>
                             @endif
 
                             <p class="mt-3 text-amber-100/90">
@@ -232,10 +232,10 @@
                     </div>
                 @else
                     <div class="glass-panel p-7">
-                        <span class="eyebrow">Статус оплаты</span>
-                        <h2 class="mt-4 text-2xl font-bold">Оплата подтверждена</h2>
+                        <span class="eyebrow">Статус заказа</span>
+                        <h2 class="mt-4 text-2xl font-bold">Доступ уже открыт</h2>
                         <p class="mt-4 text-sm leading-7 text-slate-300">
-                            Аккаунт закреплён за этим заказом. Если письмо не пришло, проверьте папку со спамом или свяжитесь с поддержкой через Telegram {{ $telegramContact }}.
+                            Данные для входа уже доступны на этой странице. Если письмо не пришло, проверьте папку со спамом или свяжитесь с поддержкой через Telegram {{ $telegramContact }}.
                         </p>
                     </div>
                 @endif

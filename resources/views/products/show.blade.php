@@ -80,7 +80,7 @@
 
                     <div class="mt-6 flex flex-wrap gap-2">
                         <span class="label-chip">Чек в Telegram</span>
-                        <span class="label-chip">Назначение аккаунта после подтверждения</span>
+                        <span class="label-chip">Доступ после проверки оплаты</span>
                     </div>
 
                     <div class="mt-6 summary-stack">
@@ -115,7 +115,7 @@
                                         <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Слот аренды</p>
                                         <h3 class="mt-2 text-2xl font-bold">{{ $slot->label() }}</h3>
                                         <p class="mt-2 text-sm leading-7 text-slate-300">
-                                            После подтверждения перевода доступ появится на странице заказа и будет отправлен на email.
+                                            После проверки перевода данные для входа появятся на странице заказа и будут отправлены на email.
                                         </p>
                                     </div>
 
@@ -144,15 +144,15 @@
                         <div class="order-stage order-stage-active">
                             <div class="order-stage-index">02</div>
                             <div>
-                                <p class="font-semibold text-white">Подтверждение оплаты</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода нужно отправить чек в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.</p>
+                                <p class="font-semibold text-white">Отправка чека</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода достаточно отправить чек в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.</p>
                             </div>
                         </div>
                         <div class="order-stage">
                             <div class="order-stage-index">03</div>
                             <div>
                                 <p class="font-semibold text-white">Получение данных</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После подтверждения система закрепляет аккаунт и показывает логин с паролем на странице заказа.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После проверки платежа логин и пароль сразу появляются на странице заказа.</p>
                             </div>
                         </div>
                     </div>

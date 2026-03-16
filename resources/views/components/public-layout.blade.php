@@ -13,7 +13,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ $title ?? config('app.name') }}</title>
-        <meta name="description" content="{{ $description ?? 'Аренда аккаунтов для сервисных программ. Ручная оплата, выбор срока доступа и выдача после подтверждения платежа.' }}">
+        <meta name="description" content="{{ $description ?? 'Аренда сервисных программ с оплатой переводом, выбором срока доступа и выдачей данных на сайте и по email.' }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
@@ -129,18 +129,14 @@
                     <div>
                         <x-application-logo class="text-2xl" />
                         <p class="mt-4 max-w-xl text-sm leading-7 text-slate-400">
-                            UnlockRental используется для выдачи временного доступа к сервисным программам. Оплата выполняется переводом, подтверждение проходит вручную, после чего данные для входа становятся доступны на странице заказа и отправляются на email.
+                            UnlockRental помогает быстро получить доступ к сервисным программам на нужный срок. После оформления заказа вы сразу видите реквизиты для оплаты, а данные для входа появляются на странице заказа и приходят на email.
                         </p>
 
                         <div class="mt-5 flex flex-wrap gap-2">
                             <span class="utility-pill">Без онлайн-кассы</span>
-                            <span class="utility-pill">Предзагруженные аккаунты</span>
-                            <span class="utility-pill">Подтверждение через Telegram</span>
+                            <span class="utility-pill">Оплата по реквизитам</span>
+                            <span class="utility-pill">Чек через Telegram</span>
                         </div>
-
-                        <a href="{{ url('/admin/login') }}" class="mt-5 inline-flex text-sm text-slate-400 hover:text-white">
-                            Вход для администратора
-                        </a>
                     </div>
 
                     <div class="panel-soft">

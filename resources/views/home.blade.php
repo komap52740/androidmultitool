@@ -13,7 +13,7 @@
                     Временный доступ к сервисному софту без кассы, подписок и ручной выдачи логинов.
                 </h1>
                 <p class="hero-subtitle mt-6 max-w-2xl">
-                    Клиент выбирает программу и срок, оплачивает переводом по реквизитам и после подтверждения получает данные для входа на странице заказа и по email. Администратор может выдать аккаунт автоматически из базы или назначить его вручную.
+                    Вы выбираете программу и срок, оплачиваете переводом по реквизитам и получаете доступ на странице заказа и по email. Всё просто, без лишних шагов и без долгой переписки.
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-4">
@@ -43,7 +43,7 @@
             <div class="hero-console">
                 <div class="border-b border-white/10 px-6 py-5">
                     <p class="console-kicker">Схема работы</p>
-                    <h2 class="mt-3 text-2xl font-bold">Заказ без эквайринга и без ожидания ответа менеджера</h2>
+                    <h2 class="mt-3 text-2xl font-bold">Понятный процесс от заказа до выдачи доступа</h2>
                 </div>
 
                 <div class="grid gap-px bg-white/10 sm:grid-cols-2">
@@ -78,8 +78,8 @@
                         <div class="order-stage">
                             <div class="order-stage-index">03</div>
                             <div>
-                                <p class="text-base font-semibold text-white">Назначение аккаунта</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После подтверждения система привязывает свободный аккаунт или администратор выбирает его вручную.</p>
+                                <p class="text-base font-semibold text-white">Получение данных для входа</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">Как только платеж отмечен, логин и пароль появляются на странице заказа и приходят на email.</p>
                             </div>
                         </div>
                     </div>
@@ -115,24 +115,24 @@
     <section class="section-shell pb-14">
         <div class="info-grid">
             <div class="info-card">
-                <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Управление</p>
-                <h2 class="mt-3 text-xl font-bold">Реквизиты меняются в админке</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-300">Карта, СБП, банк, ФИО получателя и комментарий к переводу редактируются без правки проекта.</p>
+                <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Оплата</p>
+                <h2 class="mt-3 text-xl font-bold">Сразу видно, куда переводить</h2>
+                <p class="mt-3 text-sm leading-7 text-slate-300">После оформления заказа на странице появляются сумма, карта, СБП и все нужные детали для оплаты.</p>
             </div>
             <div class="info-card">
-                <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Аккаунты</p>
-                <h2 class="mt-3 text-xl font-bold">Пул доступов хранится в базе</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-300">Аккаунты можно импортировать CSV-файлом и закреплять за заказом автоматически или вручную.</p>
+                <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Скорость</p>
+                <h2 class="mt-3 text-xl font-bold">Доступ приходит без лишней суеты</h2>
+                <p class="mt-3 text-sm leading-7 text-slate-300">После проверки платежа не нужно писать заново или ждать отдельное письмо с инструкцией.</p>
             </div>
             <div class="info-card">
                 <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Контроль</p>
-                <h2 class="mt-3 text-xl font-bold">Страница заказа работает как кабинет</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-300">Клиент видит сумму, реквизиты, статус подтверждения и получает логин с паролем прямо на сайте.</p>
+                <h2 class="mt-3 text-xl font-bold">Вся информация собрана в одном месте</h2>
+                <p class="mt-3 text-sm leading-7 text-slate-300">На странице заказа видно сумму, статус оплаты, реквизиты и сами данные для входа.</p>
             </div>
             <div class="info-card">
-                <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Интеграция</p>
-                <h2 class="mt-3 text-xl font-bold">Проверка лицензии через API</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-300">Desktop-приложение может проверить активность аккаунта и срок действия доступа через публичный API.</p>
+                <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Гибкость</p>
+                <h2 class="mt-3 text-xl font-bold">Можно взять доступ на короткий или длинный срок</h2>
+                <p class="mt-3 text-sm leading-7 text-slate-300">В каталоге доступны варианты по часам, дням и месяцам, чтобы не переплачивать за лишнее время.</p>
             </div>
         </div>
     </section>
@@ -144,7 +144,7 @@
                     <span class="eyebrow">Каталог</span>
                     <h2 class="section-title mt-4">Готовые программы для аренды</h2>
                     <p class="section-copy">
-                        Для каждой позиции доступны свои слоты. Стоимость, срок действия и сценарий выдачи видны до оформления заказа.
+                        Для каждой позиции доступны свои сроки аренды. Стоимость и условия видны заранее, ещё до оформления заказа.
                     </p>
                 </div>
                 <a href="{{ route('products.index') }}" class="cta-secondary">Открыть каталог</a>
@@ -168,12 +168,12 @@
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">02</p>
                 <h3 class="mt-4 text-2xl font-bold">Оплата и отправка чека</h3>
-                <p class="mt-3 text-sm leading-7 text-slate-300">После создания заказа система показывает сумму, реквизиты и Telegram для подтверждения перевода.</p>
+                <p class="mt-3 text-sm leading-7 text-slate-300">После создания заказа вы видите сумму, реквизиты и Telegram, куда можно отправить чек.</p>
             </div>
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">03</p>
                 <h3 class="mt-4 text-2xl font-bold">Выдача доступа</h3>
-                <p class="mt-3 text-sm leading-7 text-slate-300">После подтверждения платежа логин и пароль становятся доступны на странице заказа и отправляются на email.</p>
+                <p class="mt-3 text-sm leading-7 text-slate-300">После проверки платежа логин и пароль появляются на странице заказа и отправляются на email.</p>
             </div>
         </div>
     </section>

@@ -41,7 +41,7 @@
 
                         <div class="mt-6 grid gap-4 sm:grid-cols-2">
                             <div class="panel-soft">
-                                <p class="text-sm text-slate-400">После подтверждения</p>
+                                <p class="text-sm text-slate-400">После оплаты</p>
                                 <p class="mt-2 text-base font-semibold text-white">Данные видны на странице заказа</p>
                             </div>
                             <div class="panel-soft">
@@ -66,14 +66,14 @@
                             <div class="order-stage-index">02</div>
                             <div>
                                 <p class="font-semibold text-white">Чек нужно отправить в Telegram</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">Для подтверждения оплаты используйте {{ $settings->telegram_contact ?: '@unlockrental' }}.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода отправьте чек в {{ $settings->telegram_contact ?: '@unlockrental' }}.</p>
                             </div>
                         </div>
                         <div class="order-stage">
                             <div class="order-stage-index">03</div>
                             <div>
                                 <p class="font-semibold text-white">Доступ появится автоматически</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После подтверждения на странице заказа появятся логин, пароль и срок действия доступа.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После проверки платежа на странице заказа появятся логин, пароль и срок действия доступа.</p>
                             </div>
                         </div>
                     </div>
@@ -82,9 +82,9 @@
                 <div class="muted-panel">
                     <p class="text-lg font-semibold text-white">Что важно указать</p>
                     <div class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
-                        <p>Email используется для отправки логина и пароля после подтверждения оплаты.</p>
+                        <p>Email нужен, чтобы отправить вам данные для входа.</p>
                         <p>Имя помогает быстрее сопоставить перевод с чеком, если оплат много.</p>
-                        <p>Оплата проводится вручную, онлайн-эквайринг на сайте не используется.</p>
+                        <p>Оплата проходит переводом по реквизитам, без онлайн-оплаты на сайте.</p>
                     </div>
                 </div>
             </div>
@@ -123,7 +123,7 @@
                     <div>
                         <label class="field-label" for="customer_email">Email</label>
                         <input id="customer_email" name="customer_email" type="email" class="field-input" value="{{ old('customer_email', auth()->user()->email ?? '') }}" placeholder="name@example.com">
-                        <p class="mt-2 text-sm text-slate-400">После подтверждения оплаты на этот адрес будут отправлены данные для входа.</p>
+                        <p class="mt-2 text-sm text-slate-400">На этот адрес придут данные для входа, когда платеж будет отмечен.</p>
                         @error('customer_email')
                             <p class="field-error">{{ $message }}</p>
                         @enderror
@@ -152,7 +152,7 @@
                                     <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Срок доступа</p>
                                     <p class="mt-2 text-xl font-bold">{{ $slot->label() }}</p>
                                     <p class="mt-3 text-sm font-semibold text-white">{{ number_format($slot->price, 0, ',', ' ') }} RUB</p>
-                                    <p class="mt-3 text-sm leading-7 text-slate-400">После подтверждения перевода данные для входа будут доступны на странице заказа.</p>
+                                    <p class="mt-3 text-sm leading-7 text-slate-400">После проверки перевода данные для входа будут доступны на странице заказа.</p>
                                 </label>
                             @endforeach
                         </div>
@@ -162,7 +162,7 @@
                     </div>
 
                     <div class="muted-panel">
-                        <p class="text-lg font-semibold text-white">Как проходит подтверждение</p>
+                        <p class="text-lg font-semibold text-white">Как вы получите доступ</p>
                         <div class="mt-4 summary-stack">
                             <div class="summary-row">
                                 <span class="summary-label">После заказа</span>
@@ -180,7 +180,7 @@
                     </div>
 
                     <div class="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5 text-sm leading-7 text-slate-300">
-                        Реквизиты появятся сразу после создания заказа. Сайт не принимает онлайн-платежи: перевод выполняется вручную по указанным данным.
+                        Реквизиты появятся сразу после создания заказа. Оплата проходит обычным переводом по указанным данным.
                     </div>
 
                     <button type="submit" class="cta-primary w-full">
