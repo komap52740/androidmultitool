@@ -12,6 +12,7 @@ class ProductController extends Controller
     {
         return view('products.index', [
             'products' => Product::query()
+                ->with('slots')
                 ->where('is_active', true)
                 ->orderBy('sort_order')
                 ->orderBy('name')
@@ -25,7 +26,7 @@ class ProductController extends Controller
         abort_unless($product->is_active, 404);
 
         return view('products.show', [
-            'product' => $product,
+            'product' => $product->load('slots'),
             'settings' => Setting::current(),
         ]);
     }

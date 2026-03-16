@@ -12,6 +12,7 @@ class HomeController extends Controller
     {
         return view('home', [
             'products' => Product::query()
+                ->with('slots')
                 ->where('is_active', true)
                 ->orderBy('sort_order')
                 ->orderBy('name')

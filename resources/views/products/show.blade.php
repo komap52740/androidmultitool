@@ -43,17 +43,17 @@
                 </div>
 
                 <div class="grid gap-4">
-                    @foreach (\App\Enums\ProductPeriod::cases() as $period)
+                    @foreach ($product->orderedSlots() as $slot)
                         <div class="product-card p-6">
                             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                 <div>
                                     <p class="mono text-sm text-amber-200">Период аренды</p>
-                                    <h2 class="mt-2 text-2xl font-bold">{{ $product->labelForPeriod($period) }}</h2>
-                                    <p class="mt-2 text-sm text-slate-300">Срок начнётся после подтверждения оплаты. Ориентировочно до {{ now()->addHours($product->durationForPeriod($period))->format('d.m.Y H:i') }}.</p>
+                                    <h2 class="mt-2 text-2xl font-bold">{{ $slot->label() }}</h2>
+                                    <p class="mt-2 text-sm text-slate-300">Срок начнётся после подтверждения оплаты. Ориентировочно до {{ $slot->expiresAt()->format('d.m.Y H:i') }}.</p>
                                 </div>
                                 <div class="text-left sm:text-right">
-                                    <p class="text-3xl font-extrabold">{{ number_format($product->priceForPeriod($period), 0, ',', ' ') }} RUB</p>
-                                    <a href="{{ route('orders.create', ['product' => $product->slug, 'period' => $period->value]) }}" class="cta-primary mt-4">
+                                    <p class="text-3xl font-extrabold">{{ number_format($slot->price, 0, ',', ' ') }} RUB</p>
+                                    <a href="{{ route('orders.create', ['product' => $product->slug, 'slot' => $slot->id]) }}" class="cta-primary mt-4">
                                         Заказать
                                     </a>
                                 </div>

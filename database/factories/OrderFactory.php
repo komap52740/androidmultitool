@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\DurationUnit;
 use App\Enums\OrderStatus;
-use App\Enums\ProductPeriod;
 use App\Models\Product;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -13,24 +13,20 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class OrderFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
-        $period = fake()->randomElement(ProductPeriod::cases());
-
         return [
             'product_id' => Product::factory(),
+            'product_slot_id' => null,
             'public_id' => (string) Str::ulid(),
             'order_number' => 'UR-' . now()->format('YmdHis') . '-' . Str::upper(Str::random(4)),
             'customer_name' => fake()->name(),
             'customer_email' => fake()->safeEmail(),
-            'period' => $period,
-            'period_label' => $period->label(),
-            'period_duration_hours' => $period->durationInHours(),
+            'period' => 'legacy',
+            'period_label' => '24 часа',
+            'period_duration_value' => 24,
+            'period_duration_unit' => DurationUnit::Hours,
+            'period_duration_hours' => 24,
             'amount' => fake()->numberBetween(300, 3000),
             'status' => OrderStatus::Pending,
             'paid_at' => null,

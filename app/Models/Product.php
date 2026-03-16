@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use App\Enums\ProductPeriod;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Product extends Model
 {
@@ -63,45 +63,35 @@ class Product extends Model
         return $this->hasMany(Order::class);
     }
 
-    public function priceForPeriod(ProductPeriod|string $period): int
+    public function slots(): HasMany
     {
-        $period = is_string($period) ? ProductPeriod::from($period) : $period;
-
-        return (int) $this->getAttribute($period->priceColumn());
+        return $this->hasMany(ProductSlot::class)
+            ->orderBy('sort_order')
+            ->orderBy('id');
     }
 
-    public function durationForPeriod(ProductPeriod|string $period): int
+    public function orderedSlots(): Collection
     {
-        $period = is_string($period) ? ProductPeriod::from($period) : $period;
-
-        return max(1, (int) ($this->getAttribute($period->durationColumn()) ?: $period->durationInHours()));
+        return $this->relationLoaded('slots')
+            ? $this->getRelation('slots')
+            : $this->slots()->get();
     }
 
-    public function labelForPeriod(ProductPeriod|string $period): string
+    public function slotOptions(): array
     {
-        return ProductPeriod::formatDurationLabel($this->durationForPeriod($period));
-    }
-
-    public function periodOptions(): array
-    {
-        return collect(ProductPeriod::cases())
-            ->mapWithKeys(fn (ProductPeriod $period): array => [
-                $period->value => $this->labelForPeriod($period),
-            ])
+        return $this->orderedSlots()
+            ->mapWithKeys(fn (ProductSlot $slot): array => [$slot->id => $slot->label()])
             ->all();
     }
 
-    public function periodPrices(): array
+    public function firstSlot(): ?ProductSlot
     {
-        return collect(ProductPeriod::cases())
-            ->mapWithKeys(fn (ProductPeriod $period): array => [
-                $period->value => [
-                    'label' => $this->labelForPeriod($period),
-                    'duration_hours' => $this->durationForPeriod($period),
-                    'price' => $this->priceForPeriod($period),
-                ],
-            ])
-            ->all();
+        return $this->orderedSlots()->first();
+    }
+
+    public function lowestPrice(): int
+    {
+        return (int) ($this->orderedSlots()->min('price') ?? 0);
     }
 
     public function screenshotUrls(): array

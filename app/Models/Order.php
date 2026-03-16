@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\DurationUnit;
 use App\Enums\OrderStatus;
 use App\Enums\ProductPeriod;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 class Order extends Model
@@ -17,6 +19,7 @@ class Order extends Model
     protected $fillable = [
         'user_id',
         'product_id',
+        'product_slot_id',
         'account_id',
         'payment_confirmed_by',
         'public_id',
@@ -25,6 +28,8 @@ class Order extends Model
         'customer_email',
         'period',
         'period_label',
+        'period_duration_value',
+        'period_duration_unit',
         'period_duration_hours',
         'amount',
         'status',
@@ -36,7 +41,9 @@ class Order extends Model
     protected function casts(): array
     {
         return [
-            'period' => ProductPeriod::class,
+            'product_slot_id' => 'integer',
+            'period_duration_value' => 'integer',
+            'period_duration_unit' => DurationUnit::class,
             'period_duration_hours' => 'integer',
             'status' => OrderStatus::class,
             'paid_at' => 'datetime',
@@ -53,28 +60,36 @@ class Order extends Model
         });
 
         static::saving(function (self $order): void {
-            $shouldRefreshSnapshot = blank($order->period_label)
-                || blank($order->period_duration_hours)
-                || $order->isDirty(['product_id', 'period']);
+            $shouldRefreshSnapshot = filled($order->product_slot_id)
+                && (
+                    blank($order->period_label)
+                    || blank($order->period_duration_value)
+                    || blank($order->period_duration_unit)
+                    || $order->isDirty('product_slot_id')
+                );
 
-            if (! $shouldRefreshSnapshot || blank($order->product_id) || blank($order->period)) {
+            if (! $shouldRefreshSnapshot) {
                 return;
             }
 
-            $product = $order->relationLoaded('product')
-                ? $order->product
-                : Product::query()->find($order->product_id);
+            $slot = $order->relationLoaded('productSlot')
+                ? $order->productSlot
+                : ProductSlot::query()->find($order->product_slot_id);
 
-            if (! $product) {
+            if (! $slot) {
                 return;
             }
 
-            $period = $order->period instanceof ProductPeriod
-                ? $order->period
-                : ProductPeriod::from((string) $order->period);
+            $order->product_id = $slot->product_id;
+            $order->period = 'slot_' . $slot->id;
+            $order->period_label = $slot->label();
+            $order->period_duration_value = $slot->duration_value;
+            $order->period_duration_unit = $slot->duration_unit;
+            $order->period_duration_hours = $slot->estimatedHours();
 
-            $order->period_label = $product->labelForPeriod($period);
-            $order->period_duration_hours = $product->durationForPeriod($period);
+            if (blank($order->amount) || $order->isDirty('product_slot_id')) {
+                $order->amount = $slot->price;
+            }
         });
     }
 
@@ -86,6 +101,11 @@ class Order extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function productSlot(): BelongsTo
+    {
+        return $this->belongsTo(ProductSlot::class);
     }
 
     public function account(): BelongsTo
@@ -104,11 +124,67 @@ class Order extends Model
             return $this->period_label;
         }
 
-        if ($this->relationLoaded('product') && $this->product) {
-            return $this->product->labelForPeriod($this->period);
+        if ($this->relationLoaded('productSlot') && $this->productSlot) {
+            return $this->productSlot->label();
         }
 
-        return $this->period->label();
+        if (filled($this->product_slot_id)) {
+            return ProductSlot::query()->find($this->product_slot_id)?->label() ?? 'Не указан';
+        }
+
+        if ($legacyPeriod = ProductPeriod::tryFrom((string) $this->period)) {
+            return $legacyPeriod->label();
+        }
+
+        return $this->period_label ?: 'Не указан';
+    }
+
+    public function periodDurationValue(): int
+    {
+        if (filled($this->period_duration_value)) {
+            return (int) $this->period_duration_value;
+        }
+
+        if ($this->relationLoaded('productSlot') && $this->productSlot) {
+            return $this->productSlot->duration_value;
+        }
+
+        return match ($this->periodDurationUnit()) {
+            DurationUnit::Days => max(1, (int) round(($this->period_duration_hours ?: 24) / 24)),
+            DurationUnit::Months => max(1, (int) round(($this->period_duration_hours ?: (24 * 30)) / (24 * 30))),
+            DurationUnit::Hours => max(1, (int) ($this->period_duration_hours ?: 24)),
+        };
+    }
+
+    public function periodDurationUnit(): DurationUnit
+    {
+        if ($this->period_duration_unit instanceof DurationUnit) {
+            return $this->period_duration_unit;
+        }
+
+        if ($this->relationLoaded('productSlot') && $this->productSlot) {
+            return $this->productSlot->duration_unit;
+        }
+
+        if ($legacyPeriod = ProductPeriod::tryFrom((string) $this->period)) {
+            return match ($legacyPeriod) {
+                ProductPeriod::Days7,
+                ProductPeriod::Days30 => DurationUnit::Days,
+                default => DurationUnit::Hours,
+            };
+        }
+
+        $label = mb_strtolower((string) $this->period_label);
+
+        if (str_contains($label, 'месяц')) {
+            return DurationUnit::Months;
+        }
+
+        if (str_contains($label, 'дн')) {
+            return DurationUnit::Days;
+        }
+
+        return DurationUnit::Hours;
     }
 
     public function periodDurationHours(): int
@@ -117,10 +193,19 @@ class Order extends Model
             return (int) $this->period_duration_hours;
         }
 
-        if ($this->relationLoaded('product') && $this->product) {
-            return $this->product->durationForPeriod($this->period);
+        if ($this->relationLoaded('productSlot') && $this->productSlot) {
+            return $this->productSlot->estimatedHours();
         }
 
-        return $this->period->durationInHours();
+        if ($legacyPeriod = ProductPeriod::tryFrom((string) $this->period)) {
+            return $legacyPeriod->durationInHours();
+        }
+
+        return $this->periodDurationUnit()->estimatedHours($this->periodDurationValue());
+    }
+
+    public function calculateAccessExpiresAt(?Carbon $from = null): Carbon
+    {
+        return $this->periodDurationUnit()->addTo($from ?? now(), $this->periodDurationValue());
     }
 }

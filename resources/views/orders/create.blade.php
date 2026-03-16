@@ -46,16 +46,16 @@
                     <div>
                         <p class="field-label">Период аренды</p>
                         <div class="grid gap-3 sm:grid-cols-2">
-                            @foreach (\App\Enums\ProductPeriod::cases() as $period)
+                            @foreach ($product->orderedSlots() as $slot)
                                 <label class="product-card cursor-pointer p-5">
-                                    <input type="radio" name="period" value="{{ $period->value }}" class="sr-only" @checked(old('period', $selectedPeriod ?: \App\Enums\ProductPeriod::Hours24->value) === $period->value)>
+                                    <input type="radio" name="product_slot_id" value="{{ $slot->id }}" class="sr-only" @checked((string) old('product_slot_id', $selectedSlotId ?: optional($product->firstSlot())->id) === (string) $slot->id)>
                                     <p class="mono text-sm text-amber-200">Период аренды</p>
-                                    <p class="mt-2 text-xl font-bold">{{ $product->labelForPeriod($period) }}</p>
-                                    <p class="mt-2 text-sm text-slate-300">{{ number_format($product->priceForPeriod($period), 0, ',', ' ') }} RUB</p>
+                                    <p class="mt-2 text-xl font-bold">{{ $slot->label() }}</p>
+                                    <p class="mt-2 text-sm text-slate-300">{{ number_format($slot->price, 0, ',', ' ') }} RUB</p>
                                 </label>
                             @endforeach
                         </div>
-                        @error('period')
+                        @error('product_slot_id')
                             <p class="field-error">{{ $message }}</p>
                         @enderror
                     </div>

@@ -18,7 +18,7 @@
                 <div class="mt-10 grid gap-4 sm:grid-cols-3">
                     <div class="stat-card">
                         <p class="text-sm text-slate-400">Форматы аренды</p>
-                        <p class="mt-2 text-3xl font-bold">6ч / 24ч / 7д / 30д</p>
+                        <p class="mt-2 text-3xl font-bold">Часы / дни / месяцы</p>
                     </div>
                     <div class="stat-card">
                         <p class="text-sm text-slate-400">Оплата</p>

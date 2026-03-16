@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Enums\AccountStatus;
+use App\Enums\DurationUnit;
 use App\Enums\OrderStatus;
-use App\Enums\ProductPeriod;
 use App\Models\Account;
 use App\Models\Order;
 use App\Models\Product;
@@ -25,7 +25,11 @@ class LicenseCheckTest extends TestCase
             'product_id' => $product->id,
             'customer_email' => 'client@example.com',
             'status' => OrderStatus::Completed,
-            'period' => ProductPeriod::Hours24,
+            'period' => 'slot_1',
+            'period_label' => '1 день',
+            'period_duration_value' => 1,
+            'period_duration_unit' => DurationUnit::Days,
+            'period_duration_hours' => 24,
             'access_expires_at' => now()->addDay(),
         ]);
 

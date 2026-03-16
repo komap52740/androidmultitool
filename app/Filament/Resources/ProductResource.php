@@ -2,13 +2,15 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\DurationUnit;
 use App\Filament\Resources\ProductResource\Pages;
 use App\Models\Product;
-use Filament\Forms\Set;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -47,7 +49,7 @@ class ProductResource extends Resource
                                     ->required()
                                     ->maxLength(255)
                                     ->live(onBlur: true)
-                                    ->afterStateUpdated(fn (?string $state, Set $set) => $set('slug', Str::slug((string) $state))),
+                                    ->afterStateUpdated(fn (?string $state, callable $set) => $set('slug', Str::slug((string) $state))),
                                 TextInput::make('slug')
                                     ->label('SEO URL')
                                     ->required()
@@ -77,69 +79,52 @@ class ProductResource extends Resource
                             ->default(true),
                     ]),
                 Section::make('Слоты аренды')
-                    ->description('Для каждого слота указывается срок в часах и стоимость. На сайте срок будет показан как часы или дни автоматически.')
+                    ->description('Можно добавлять любое количество слотов. Срок указывается в часах, днях или месяцах.')
                     ->schema([
-                        Grid::make(4)
+                        Repeater::make('slots')
+                            ->relationship()
+                            ->label('Слоты')
+                            ->addActionLabel('Добавить слот')
+                            ->reorderableWithButtons()
+                            ->orderColumn('sort_order')
+                            ->collapsible()
+                            ->defaultItems(0)
+                            ->minItems(1)
+                            ->itemLabel(function (array $state): ?string {
+                                $value = (int) ($state['duration_value'] ?? 0);
+                                $unit = filled($state['duration_unit'] ?? null)
+                                    ? DurationUnit::tryFrom((string) $state['duration_unit'])
+                                    : null;
+                                $price = (int) ($state['price'] ?? 0);
+
+                                if (! $value || ! $unit) {
+                                    return 'Новый слот';
+                                }
+
+                                return $unit->format($value) . ' · ' . number_format($price, 0, ',', ' ') . ' RUB';
+                            })
                             ->schema([
-                                Grid::make(1)
+                                Grid::make(3)
                                     ->schema([
-                                        TextInput::make('duration_6_hours')
-                                            ->label('Слот 1: срок')
+                                        TextInput::make('duration_value')
+                                            ->label('Срок')
                                             ->numeric()
                                             ->integer()
                                             ->minValue(1)
                                             ->required()
-                                            ->suffix('ч'),
-                                        TextInput::make('price_6_hours')
-                                            ->label('Слот 1: цена')
-                                            ->numeric()
-                                            ->required()
-                                            ->prefix('RUB'),
-                                    ]),
-                                Grid::make(1)
-                                    ->schema([
-                                        TextInput::make('duration_24_hours')
-                                            ->label('Слот 2: срок')
+                                            ->helperText('Например: 6 часов, 7 дней или 1 месяц'),
+                                        Select::make('duration_unit')
+                                            ->label('Единица')
+                                            ->options(DurationUnit::options())
+                                            ->default(DurationUnit::Hours->value)
+                                            ->required(),
+                                        TextInput::make('price')
+                                            ->label('Цена')
                                             ->numeric()
                                             ->integer()
                                             ->minValue(1)
-                                            ->required()
-                                            ->suffix('ч'),
-                                        TextInput::make('price_24_hours')
-                                            ->label('Слот 2: цена')
-                                            ->numeric()
-                                            ->required()
-                                            ->prefix('RUB'),
-                                    ]),
-                                Grid::make(1)
-                                    ->schema([
-                                        TextInput::make('duration_7_days')
-                                            ->label('Слот 3: срок')
-                                            ->numeric()
-                                            ->integer()
-                                            ->minValue(1)
-                                            ->required()
-                                            ->suffix('ч'),
-                                        TextInput::make('price_7_days')
-                                            ->label('Слот 3: цена')
-                                            ->numeric()
-                                            ->required()
-                                            ->prefix('RUB'),
-                                    ]),
-                                Grid::make(1)
-                                    ->schema([
-                                        TextInput::make('duration_30_days')
-                                            ->label('Слот 4: срок')
-                                            ->numeric()
-                                            ->integer()
-                                            ->minValue(1)
-                                            ->required()
-                                            ->suffix('ч'),
-                                        TextInput::make('price_30_days')
-                                            ->label('Слот 4: цена')
-                                            ->numeric()
-                                            ->required()
-                                            ->prefix('RUB'),
+                                            ->prefix('RUB')
+                                            ->required(),
                                     ]),
                             ]),
                         TextInput::make('sort_order')
@@ -163,18 +148,13 @@ class ProductResource extends Resource
                     ->label('URL')
                     ->copyable()
                     ->toggleable(),
-                TextColumn::make('price_6_hours')
+                TextColumn::make('lowest_price')
                     ->label('Цена от')
-                    ->state(function (Product $record): int {
-                        return min([
-                            $record->price_6_hours,
-                            $record->price_24_hours,
-                            $record->price_7_days,
-                            $record->price_30_days,
-                        ]);
-                    })
-                    ->formatStateUsing(fn (int $state): string => number_format($state, 0, ',', ' ') . ' RUB')
-                    ->sortable(),
+                    ->state(fn (Product $record): int => $record->lowestPrice())
+                    ->formatStateUsing(fn (int $state): string => number_format($state, 0, ',', ' ') . ' RUB'),
+                TextColumn::make('slots_count')
+                    ->label('Слотов')
+                    ->counts('slots'),
                 TextColumn::make('accounts_count')
                     ->label('Аккаунтов')
                     ->counts('accounts'),

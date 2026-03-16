@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Enums\AccountStatus;
+use App\Enums\DurationUnit;
 use App\Enums\OrderStatus;
-use App\Enums\ProductPeriod;
 use App\Mail\OrderAccessGrantedMail;
 use App\Models\Account;
 use App\Models\Order;
@@ -23,8 +23,13 @@ class OrderFulfillmentTest extends TestCase
     {
         Mail::fake();
 
-        $product = Product::factory()->create([
-            'price_24_hours' => 700,
+        $product = Product::factory()->create();
+        $product->slots()->delete();
+        $slot = $product->slots()->create([
+            'duration_value' => 1,
+            'duration_unit' => DurationUnit::Days,
+            'price' => 700,
+            'sort_order' => 1,
         ]);
 
         $account = Account::factory()->create([
@@ -36,7 +41,12 @@ class OrderFulfillmentTest extends TestCase
 
         $order = Order::factory()->create([
             'product_id' => $product->id,
-            'period' => ProductPeriod::Hours24,
+            'product_slot_id' => $slot->id,
+            'period' => 'slot_' . $slot->id,
+            'period_label' => $slot->label(),
+            'period_duration_value' => $slot->duration_value,
+            'period_duration_unit' => $slot->duration_unit,
+            'period_duration_hours' => $slot->estimatedHours(),
             'amount' => 700,
             'status' => OrderStatus::Pending,
         ]);
@@ -59,9 +69,13 @@ class OrderFulfillmentTest extends TestCase
     {
         Mail::fake();
 
-        $product = Product::factory()->create([
-            'duration_24_hours' => 36,
-            'price_24_hours' => 700,
+        $product = Product::factory()->create();
+        $product->slots()->delete();
+        $slot = $product->slots()->create([
+            'duration_value' => 36,
+            'duration_unit' => DurationUnit::Hours,
+            'price' => 700,
+            'sort_order' => 1,
         ]);
 
         $account = Account::factory()->create([
@@ -71,15 +85,20 @@ class OrderFulfillmentTest extends TestCase
 
         $order = Order::factory()->create([
             'product_id' => $product->id,
-            'period' => ProductPeriod::Hours24,
+            'product_slot_id' => $slot->id,
+            'period' => 'slot_' . $slot->id,
+            'period_label' => $slot->label(),
+            'period_duration_value' => $slot->duration_value,
+            'period_duration_unit' => $slot->duration_unit,
+            'period_duration_hours' => $slot->estimatedHours(),
             'amount' => 700,
             'status' => OrderStatus::Pending,
         ]);
 
         $this->assertSame('36 часов', $order->fresh()->periodLabel());
-        $this->assertSame(36, $order->fresh()->periodDurationHours());
+        $this->assertSame(36, $order->fresh()->periodDurationValue());
 
-        $product->update(['duration_24_hours' => 72]);
+        $slot->update(['duration_value' => 72]);
 
         $frozenNow = Carbon::parse('2026-03-16 12:00:00');
         $this->travelTo($frozenNow);
@@ -92,6 +111,51 @@ class OrderFulfillmentTest extends TestCase
         $this->assertSame($account->id, $order->account_id);
         $this->assertTrue($account->expires_at->equalTo($frozenNow->copy()->addHours(36)));
         $this->assertTrue($order->access_expires_at->equalTo($frozenNow->copy()->addHours(36)));
+
+        $this->travelBack();
+    }
+
+    public function test_payment_confirmation_supports_month_slots(): void
+    {
+        Mail::fake();
+
+        $product = Product::factory()->create();
+        $product->slots()->delete();
+        $slot = $product->slots()->create([
+            'duration_value' => 2,
+            'duration_unit' => DurationUnit::Months,
+            'price' => 1800,
+            'sort_order' => 1,
+        ]);
+
+        $account = Account::factory()->create([
+            'product_id' => $product->id,
+            'status' => AccountStatus::Available,
+        ]);
+
+        $order = Order::factory()->create([
+            'product_id' => $product->id,
+            'product_slot_id' => $slot->id,
+            'period' => 'slot_' . $slot->id,
+            'period_label' => $slot->label(),
+            'period_duration_value' => $slot->duration_value,
+            'period_duration_unit' => $slot->duration_unit,
+            'period_duration_hours' => $slot->estimatedHours(),
+            'amount' => 1800,
+            'status' => OrderStatus::Pending,
+        ]);
+
+        $frozenNow = Carbon::parse('2026-01-31 10:00:00');
+        $this->travelTo($frozenNow);
+
+        app(OrderFulfillmentService::class)->confirmPayment($order);
+
+        $order->refresh();
+        $account->refresh();
+
+        $this->assertSame($account->id, $order->account_id);
+        $this->assertTrue($account->expires_at->equalTo($frozenNow->copy()->addMonthsNoOverflow(2)));
+        $this->assertTrue($order->access_expires_at->equalTo($frozenNow->copy()->addMonthsNoOverflow(2)));
 
         $this->travelBack();
     }

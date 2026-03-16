@@ -3,18 +3,17 @@
 namespace App\Filament\Resources;
 
 use App\Enums\OrderStatus;
-use App\Enums\ProductPeriod;
 use App\Filament\Resources\OrderResource\Pages;
 use App\Models\Order;
 use App\Models\Product;
 use App\Services\OrderFulfillmentService;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -52,16 +51,9 @@ class OrderResource extends Resource
                     ->preload()
                     ->live()
                     ->required()
-                    ->afterStateUpdated(function ($state, Set $set, Get $get): void {
-                        if (blank($state) || blank($get('period'))) {
-                            return;
-                        }
-
-                        $product = Product::find($state);
-
-                        if ($product) {
-                            $set('amount', $product->priceForPeriod($get('period')));
-                        }
+                    ->afterStateUpdated(function ($state, Set $set): void {
+                        $set('product_slot_id', null);
+                        $set('amount', null);
                     }),
                 TextInput::make('customer_name')
                     ->label('Имя клиента')
@@ -72,9 +64,18 @@ class OrderResource extends Resource
                     ->email()
                     ->required()
                     ->maxLength(255),
-                Select::make('period')
-                    ->label('Период аренды')
-                    ->options(fn (Get $get): array => Product::query()->find($get('product_id'))?->periodOptions() ?? ProductPeriod::options())
+                Select::make('product_slot_id')
+                    ->label('Слот аренды')
+                    ->options(function (Get $get): array {
+                        $product = Product::query()
+                            ->with('slots')
+                            ->find($get('product_id'));
+
+                        return $product?->orderedSlots()
+                            ->mapWithKeys(fn ($slot): array => [$slot->id => $slot->displayName()])
+                            ->all() ?? [];
+                    })
+                    ->disabled(fn (Get $get): bool => blank($get('product_id')))
                     ->live()
                     ->required()
                     ->afterStateUpdated(function ($state, Set $set, Get $get): void {
@@ -82,24 +83,32 @@ class OrderResource extends Resource
                             return;
                         }
 
-                        $product = Product::find($get('product_id'));
+                        $product = Product::query()
+                            ->with('slots')
+                            ->find($get('product_id'));
 
-                        if ($product) {
-                            $set('amount', $product->priceForPeriod($state));
+                        $slot = $product?->orderedSlots()->firstWhere('id', (int) $state);
+
+                        if ($slot) {
+                            $set('amount', $slot->price);
                         }
                     }),
                 Placeholder::make('period_duration_preview')
                     ->label('Срок доступа')
                     ->content(function (Get $get, ?Order $record): string {
-                        if (filled($get('product_id')) && filled($get('period'))) {
-                            $product = Product::query()->find($get('product_id'));
+                        if (filled($get('product_id')) && filled($get('product_slot_id'))) {
+                            $product = Product::query()
+                                ->with('slots')
+                                ->find($get('product_id'));
 
-                            if ($product) {
-                                return $product->labelForPeriod($get('period'));
+                            $slot = $product?->orderedSlots()->firstWhere('id', (int) $get('product_slot_id'));
+
+                            if ($slot) {
+                                return $slot->label();
                             }
                         }
 
-                        return $record?->periodLabel() ?? 'Выберите продукт и период';
+                        return $record?->periodLabel() ?? 'Выберите продукт и слот';
                     }),
                 TextInput::make('amount')
                     ->label('Сумма')
@@ -147,7 +156,7 @@ class OrderResource extends Resource
                     ->label('Email')
                     ->searchable(),
                 TextColumn::make('period_label')
-                    ->label('Период')
+                    ->label('Срок')
                     ->state(fn (Order $record): string => $record->periodLabel()),
                 TextColumn::make('amount')
                     ->label('Сумма')

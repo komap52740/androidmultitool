@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\AccountStatus;
+use App\Enums\DurationUnit;
 use App\Models\Account;
 use App\Models\Product;
 use App\Models\Setting;
@@ -41,14 +42,20 @@ class DatabaseSeeder extends Seeder
                 'description' => '<p>UnlockTool Xiaomi подходит для сервисных центров, которым нужен быстрый доступ без подписок и автоматических платёжных шлюзов.</p><p>После подтверждения оплаты система автоматически выдаёт свободный аккаунт и отправляет доступ на email клиента.</p>',
                 'screenshots' => ['products/unlocktool-xiaomi.svg'],
                 'duration_6_hours' => 6,
-                'price_6_hours' => 390,
+                'price_6_hours' => 0,
                 'duration_24_hours' => 24,
-                'price_24_hours' => 690,
+                'price_24_hours' => 0,
                 'duration_7_days' => 24 * 7,
-                'price_7_days' => 2490,
+                'price_7_days' => 0,
                 'duration_30_days' => 24 * 30,
-                'price_30_days' => 7990,
+                'price_30_days' => 0,
                 'sort_order' => 1,
+                'slots' => [
+                    ['duration_value' => 6, 'duration_unit' => DurationUnit::Hours, 'price' => 390, 'sort_order' => 1],
+                    ['duration_value' => 24, 'duration_unit' => DurationUnit::Hours, 'price' => 690, 'sort_order' => 2],
+                    ['duration_value' => 7, 'duration_unit' => DurationUnit::Days, 'price' => 2490, 'sort_order' => 3],
+                    ['duration_value' => 1, 'duration_unit' => DurationUnit::Months, 'price' => 7990, 'sort_order' => 4],
+                ],
             ],
             [
                 'name' => 'FRP Samsung',
@@ -57,14 +64,20 @@ class DatabaseSeeder extends Seeder
                 'description' => '<p>FRP Samsung рассчитан на мастерские, которым нужно быстро выдать временный доступ сотруднику или клиенту.</p><p>Покупатель получает реквизиты, отправляет чек в Telegram и после подтверждения получает логин и пароль на email.</p>',
                 'screenshots' => ['products/frp-samsung.svg'],
                 'duration_6_hours' => 6,
-                'price_6_hours' => 320,
+                'price_6_hours' => 0,
                 'duration_24_hours' => 24,
-                'price_24_hours' => 590,
+                'price_24_hours' => 0,
                 'duration_7_days' => 24 * 7,
-                'price_7_days' => 2190,
+                'price_7_days' => 0,
                 'duration_30_days' => 24 * 30,
-                'price_30_days' => 6990,
+                'price_30_days' => 0,
                 'sort_order' => 2,
+                'slots' => [
+                    ['duration_value' => 6, 'duration_unit' => DurationUnit::Hours, 'price' => 320, 'sort_order' => 1],
+                    ['duration_value' => 24, 'duration_unit' => DurationUnit::Hours, 'price' => 590, 'sort_order' => 2],
+                    ['duration_value' => 7, 'duration_unit' => DurationUnit::Days, 'price' => 2190, 'sort_order' => 3],
+                    ['duration_value' => 1, 'duration_unit' => DurationUnit::Months, 'price' => 6990, 'sort_order' => 4],
+                ],
             ],
             [
                 'name' => 'DFT Pro Huawei',
@@ -73,16 +86,30 @@ class DatabaseSeeder extends Seeder
                 'description' => '<p>DFT Pro Huawei даёт сервисному центру доступ к проверенному аккаунту из внутреннего пула.</p><p>Аккаунты добавляются администратором заранее, а выдача и срок действия считаются автоматически.</p>',
                 'screenshots' => ['products/dft-pro-huawei.svg'],
                 'duration_6_hours' => 6,
-                'price_6_hours' => 450,
+                'price_6_hours' => 0,
                 'duration_24_hours' => 24,
-                'price_24_hours' => 850,
+                'price_24_hours' => 0,
                 'duration_7_days' => 24 * 7,
-                'price_7_days' => 2890,
+                'price_7_days' => 0,
                 'duration_30_days' => 24 * 30,
-                'price_30_days' => 8990,
+                'price_30_days' => 0,
                 'sort_order' => 3,
+                'slots' => [
+                    ['duration_value' => 6, 'duration_unit' => DurationUnit::Hours, 'price' => 450, 'sort_order' => 1],
+                    ['duration_value' => 24, 'duration_unit' => DurationUnit::Hours, 'price' => 850, 'sort_order' => 2],
+                    ['duration_value' => 7, 'duration_unit' => DurationUnit::Days, 'price' => 2890, 'sort_order' => 3],
+                    ['duration_value' => 1, 'duration_unit' => DurationUnit::Months, 'price' => 8990, 'sort_order' => 4],
+                ],
             ],
-        ])->map(fn (array $attributes): Product => Product::query()->create($attributes));
+        ])->map(function (array $attributes): Product {
+            $slots = $attributes['slots'];
+            unset($attributes['slots']);
+
+            $product = Product::query()->create($attributes);
+            $product->slots()->createMany($slots);
+
+            return $product;
+        });
 
         $products->each(function (Product $product, int $index): void {
             $accountsCount = $index === 0 ? 4 : 3;
