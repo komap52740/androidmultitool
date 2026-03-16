@@ -9,14 +9,37 @@
         color-scheme: dark;
     }
 
+    html {
+        scroll-behavior: smooth;
+    }
+
     body {
         font-family: 'Manrope', sans-serif;
         @apply bg-slate-950 text-slate-100 antialiased;
         background-image:
-            radial-gradient(circle at top left, rgba(251, 191, 36, 0.14), transparent 30%),
-            radial-gradient(circle at top right, rgba(14, 165, 233, 0.16), transparent 26%),
-            linear-gradient(160deg, #020617 0%, #0f172a 52%, #111827 100%);
+            radial-gradient(circle at top left, rgba(245, 158, 11, 0.13), transparent 26%),
+            radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 22%),
+            radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 18%),
+            linear-gradient(155deg, #020617 0%, #0b1120 44%, #111827 100%);
         min-height: 100vh;
+        position: relative;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+            linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 82%);
+        opacity: 0.32;
+    }
+
+    a {
+        @apply transition duration-200;
     }
 
     h1,
@@ -39,39 +62,91 @@
     }
 
     .section-shell {
-        @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .utility-strip {
+        @apply border-b border-white/10 bg-slate-950/80 backdrop-blur-xl;
+    }
+
+    .utility-pill {
+        @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-300;
     }
 
     .glass-panel {
-        @apply rounded-[2rem] border border-white/10 bg-white/5 shadow-2xl shadow-slate-950/40 backdrop-blur-xl;
+        @apply rounded-[2rem] border border-white/10 bg-white/[0.06] shadow-[0_32px_80px_-32px_rgba(15,23,42,0.88)] backdrop-blur-xl;
+    }
+
+    .panel-soft {
+        @apply rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-5;
     }
 
     .eyebrow {
-        @apply inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-amber-200;
+        @apply inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-amber-100;
     }
 
     .hero-title {
-        @apply text-4xl font-extrabold leading-none text-white sm:text-5xl lg:text-7xl;
+        @apply text-4xl font-extrabold leading-[0.92] text-white sm:text-5xl lg:text-7xl;
     }
 
     .hero-subtitle {
         @apply text-base leading-8 text-slate-300 sm:text-lg;
     }
 
+    .section-title {
+        @apply text-3xl font-extrabold text-white sm:text-4xl;
+    }
+
+    .section-copy {
+        @apply mt-4 max-w-2xl text-base leading-8 text-slate-300;
+    }
+
     .cta-primary {
-        @apply inline-flex items-center justify-center rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 transition duration-200 hover:bg-amber-300;
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-400/20 transition duration-200 hover:-translate-y-0.5 hover:bg-amber-300;
     }
 
     .cta-secondary {
-        @apply inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:border-white/30 hover:bg-white/10;
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.08];
+    }
+
+    .ghost-link {
+        @apply inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white;
     }
 
     .product-card {
-        @apply glass-panel overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-amber-300/30;
+        @apply glass-panel overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-amber-300/30 hover:shadow-[0_40px_100px_-40px_rgba(251,191,36,0.35)];
+    }
+
+    .product-card-frame {
+        @apply flex h-full flex-col;
+    }
+
+    .product-media {
+        @apply relative aspect-[4/3] overflow-hidden border-b border-white/10 bg-slate-900/80;
+    }
+
+    .product-media img {
+        @apply h-full w-full object-cover transition duration-500;
+    }
+
+    .product-card:hover .product-media img {
+        transform: scale(1.04);
+    }
+
+    .product-overlay {
+        @apply absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent;
+    }
+
+    .product-card-body {
+        @apply flex flex-1 flex-col p-6;
     }
 
     .label-chip {
-        @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300;
+        @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-slate-300;
+    }
+
+    .label-chip-strong {
+        @apply inline-flex items-center rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-100;
     }
 
     .mobile-nav-link {
@@ -82,8 +157,20 @@
         @apply glass-panel p-5;
     }
 
+    .stat-card-value {
+        @apply mt-3 text-3xl font-extrabold text-white;
+    }
+
+    .info-grid {
+        @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+    }
+
+    .info-card {
+        @apply rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-5;
+    }
+
     .choice-card {
-        @apply rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-5 transition duration-200 hover:border-white/20 hover:bg-white/[0.07];
+        @apply rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07];
     }
 
     .choice-card-active {
@@ -119,7 +206,7 @@
     }
 
     .field-input {
-        @apply block w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/20;
+        @apply block w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3.5 text-slate-100 placeholder:text-slate-500 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/20;
     }
 
     .field-error {
@@ -128,5 +215,37 @@
 
     .status-pill {
         @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+    }
+
+    .hero-console {
+        @apply glass-panel overflow-hidden;
+    }
+
+    .console-row {
+        @apply flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4 last:border-b-0;
+    }
+
+    .console-kicker {
+        @apply mono text-xs uppercase tracking-[0.22em] text-slate-400;
+    }
+
+    .sticky-panel {
+        @apply lg:sticky lg:top-28;
+    }
+
+    .order-stage {
+        @apply flex gap-4 rounded-[1.5rem] border border-white/10 bg-slate-900/70 p-4;
+    }
+
+    .order-stage-index {
+        @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-sm font-bold text-slate-200;
+    }
+
+    .order-stage-active .order-stage-index {
+        @apply border-amber-300/40 bg-amber-400/10 text-amber-100;
+    }
+
+    .order-stage-complete .order-stage-index {
+        @apply border-emerald-300/35 bg-emerald-400/10 text-emerald-100;
     }
 }
