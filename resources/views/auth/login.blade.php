@@ -1,9 +1,9 @@
 <x-guest-layout>
     <div>
         <span class="eyebrow">Вход в кабинет</span>
-        <h1 class="mt-4 text-3xl font-extrabold">Авторизация клиента</h1>
+        <h1 class="mt-4 text-3xl font-extrabold">Вход в аккаунт</h1>
         <p class="mt-3 text-sm leading-7 text-slate-300">
-            Войдите, чтобы видеть свои заказы, статусы оплаты и выданные данные для входа.
+            Здесь хранятся ваши заказы, оплата и данные для входа.
         </p>
     </div>
 
@@ -13,7 +13,7 @@
         @csrf
 
         <div>
-            <label class="field-label" for="email">Email</label>
+            <label class="field-label" for="email">Почта</label>
             <input id="email" class="field-input" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username">
             @error('email')
                 <p class="field-error">{{ $message }}</p>

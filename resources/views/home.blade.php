@@ -8,32 +8,32 @@
     <section class="section-shell py-16 lg:py-24">
         <div class="grid gap-10 lg:grid-cols-[1.08fr_.92fr] lg:items-center">
             <div>
-                <span class="eyebrow">Для сервисных центров и мастерских</span>
+                <span class="eyebrow">Аренда для мастерских и сервисных центров</span>
                 <h1 class="hero-title mt-6">
-                    Аренда программ для ремонта телефонов на нужный срок.
+                    Сервисные программы для ремонта телефонов на нужный срок.
                 </h1>
                 <p class="hero-subtitle mt-6 max-w-2xl">
-                    Выбираете программу, оплачиваете переводом, отправляете чек и получаете логин с паролем. Всё будет на странице заказа и придёт на почту.
+                    Выбираете программу и срок, оплачиваете переводом, отправляете чек и получаете доступ. Логин и пароль появятся на странице заказа и придут на почту.
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-4">
                     <a href="{{ route('products.index') }}" class="cta-primary">Перейти в каталог</a>
-                    <a href="#process" class="cta-secondary">Как проходит заказ</a>
+                    <a href="#process" class="cta-secondary">Как это работает</a>
                 </div>
 
                 <div class="mt-10 grid gap-4 sm:grid-cols-3">
                     <div class="stat-card">
-                        <p class="text-sm text-slate-400">Доступные позиции</p>
+                        <p class="text-sm text-slate-400">Программ в каталоге</p>
                         <p class="stat-card-value">{{ $products->count() }}</p>
-                        <p class="mt-2 text-sm text-slate-300">готовых программ в каталоге</p>
+                        <p class="mt-2 text-sm text-slate-300">актуальных позиций для аренды</p>
                     </div>
                     <div class="stat-card">
-                        <p class="text-sm text-slate-400">Варианты срока</p>
+                        <p class="text-sm text-slate-400">Вариантов аренды</p>
                         <p class="stat-card-value">{{ $slotCount }}</p>
-                        <p class="mt-2 text-sm text-slate-300">слотов аренды по часам, дням и месяцам</p>
+                        <p class="mt-2 text-sm text-slate-300">можно взять на часы, дни или месяц</p>
                     </div>
                     <div class="stat-card">
-                        <p class="text-sm text-slate-400">Стартовая цена</p>
+                        <p class="text-sm text-slate-400">Цена от</p>
                         <p class="stat-card-value">{{ $fromPrice ? number_format($fromPrice, 0, ',', ' ') : '0' }} RUB</p>
                         <p class="mt-2 text-sm text-slate-300">итоговая сумма зависит от выбранного срока</p>
                     </div>
@@ -43,19 +43,19 @@
             <div class="hero-console">
                 <div class="border-b border-white/10 px-6 py-5">
                     <p class="console-kicker">Как это работает</p>
-                    <h2 class="mt-3 text-2xl font-bold">Как всё происходит</h2>
+                    <h2 class="mt-3 text-2xl font-bold">Покупка без лишних шагов</h2>
                 </div>
 
                 <div class="grid gap-px bg-white/10 sm:grid-cols-2">
                     <div class="bg-slate-950/80 p-6">
                         <p class="text-sm text-slate-400">Оплата</p>
                         <p class="mt-3 text-3xl font-extrabold text-white">СБП / карта</p>
-                        <p class="mt-2 text-sm leading-7 text-slate-300">Реквизиты выводятся сразу после оформления заказа.</p>
+                        <p class="mt-2 text-sm leading-7 text-slate-300">Сумма и реквизиты появляются сразу после оформления заказа.</p>
                     </div>
                     <div class="bg-slate-950/80 p-6">
                         <p class="text-sm text-slate-400">Выдача</p>
                         <p class="mt-3 text-3xl font-extrabold text-white">На сайте и на почту</p>
-                        <p class="mt-2 text-sm leading-7 text-slate-300">Логин и пароль появятся на странице заказа и придут на почту.</p>
+                        <p class="mt-2 text-sm leading-7 text-slate-300">Доступ открывается на сайте и приходит на почту.</p>
                     </div>
                 </div>
 
@@ -64,21 +64,21 @@
                         <div class="order-stage order-stage-complete">
                             <div class="order-stage-index">01</div>
                             <div>
-                                <p class="text-base font-semibold text-white">Выбор программы и срока</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">Сразу видно, какие есть сроки и сколько это стоит.</p>
+                                <p class="text-base font-semibold text-white">Выбор программы</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">Сразу видно сроки аренды и стоимость каждого варианта.</p>
                             </div>
                         </div>
                         <div class="order-stage order-stage-active">
                             <div class="order-stage-index">02</div>
                             <div>
-                                <p class="text-base font-semibold text-white">Перевод по реквизитам</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После оплаты нужно просто отправить чек в Telegram.</p>
+                                <p class="text-base font-semibold text-white">Оплата и чек</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода остаётся отправить чек в Telegram.</p>
                             </div>
                         </div>
                         <div class="order-stage">
                             <div class="order-stage-index">03</div>
                             <div>
-                                <p class="text-base font-semibold text-white">Получение данных для входа</p>
+                                <p class="text-base font-semibold text-white">Получение доступа</p>
                                 <p class="mt-1 text-sm leading-7 text-slate-300">Как только оплату подтвердят, логин и пароль появятся на странице заказа и придут на почту.</p>
                             </div>
                         </div>
@@ -87,8 +87,8 @@
                     <div class="mt-6 rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-5">
                         <div class="flex items-center justify-between gap-4">
                             <div>
-                                <p class="text-sm text-slate-400">Популярные позиции</p>
-                                <p class="mt-2 text-lg font-semibold text-white">Актуальные продукты из каталога</p>
+                                <p class="text-sm text-slate-400">Популярные программы</p>
+                                <p class="mt-2 text-lg font-semibold text-white">Что чаще всего берут</p>
                             </div>
                             <a href="{{ route('products.index') }}" class="ghost-link">Открыть все</a>
                         </div>
@@ -121,8 +121,8 @@
             </div>
             <div class="info-card">
                 <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Удобно</p>
-                <h2 class="mt-3 text-xl font-bold">Не нужно искать переписку</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-300">Всё по заказу собрано в одном месте: сумма, реквизиты, статус и данные для входа.</p>
+                <h2 class="mt-3 text-xl font-bold">Всё по заказу в одном месте</h2>
+                <p class="mt-3 text-sm leading-7 text-slate-300">На одной странице собраны сумма, реквизиты, статус и данные для входа.</p>
             </div>
             <div class="info-card">
                 <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Почта</p>
@@ -144,7 +144,7 @@
                     <span class="eyebrow">Каталог</span>
                     <h2 class="section-title mt-4">Готовые программы для аренды</h2>
                     <p class="section-copy">
-                        У каждой программы свои сроки аренды. Можно сразу посмотреть цену и выбрать подходящий вариант.
+                        У каждой программы свои сроки и цена. Можно быстро сравнить варианты и выбрать подходящий.
                     </p>
                 </div>
                 <a href="{{ route('products.index') }}" class="cta-secondary">Открыть каталог</a>
@@ -163,7 +163,7 @@
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">01</p>
                 <h3 class="mt-4 text-2xl font-bold">Оформление заказа</h3>
-                <p class="mt-3 text-sm leading-7 text-slate-300">Выбираете программу, срок и оставляете почту, на которую отправим доступ.</p>
+                <p class="mt-3 text-sm leading-7 text-slate-300">Выбираете программу, срок и указываете почту, на которую придут данные для входа.</p>
             </div>
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">02</p>
@@ -173,7 +173,7 @@
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">03</p>
                 <h3 class="mt-4 text-2xl font-bold">Выдача доступа</h3>
-                <p class="mt-3 text-sm leading-7 text-slate-300">После подтверждения оплаты логин и пароль появятся на странице заказа и придут на почту.</p>
+                <p class="mt-3 text-sm leading-7 text-slate-300">После подтверждения оплаты логин и пароль сразу появятся на странице заказа и придут на почту.</p>
             </div>
         </div>
     </section>

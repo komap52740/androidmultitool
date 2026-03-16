@@ -94,7 +94,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <div>
                                 <span class="eyebrow">Доступ выдан</span>
-                                <h2 class="mt-4 text-3xl font-extrabold">Данные для входа доступны</h2>
+                                <h2 class="mt-4 text-3xl font-extrabold">Доступ открыт</h2>
                             </div>
                             <p x-cloak x-show="copiedLabel" class="text-sm text-emerald-200">
                                 Скопировано: <span x-text="copiedLabel"></span>
@@ -136,7 +136,7 @@
                 @else
                     <div class="glass-panel p-7">
                         <span class="eyebrow">Ожидание выдачи</span>
-                        <h2 class="mt-4 text-3xl font-extrabold">Данные для входа появятся здесь</h2>
+                        <h2 class="mt-4 text-3xl font-extrabold">Здесь появятся данные для входа</h2>
                         <p class="mt-4 text-sm leading-7 text-slate-300">
                             Когда оплата будет подтверждена, эта страница обновится автоматически. Здесь появятся логин, пароль и срок действия. То же самое отправим на почту {{ $order->customer_email }}.
                         </p>
@@ -150,7 +150,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <div>
                                 <span class="eyebrow">Оплата заказа</span>
-                                <h2 class="mt-4 text-3xl font-extrabold">Что нужно сделать сейчас</h2>
+                                <h2 class="mt-4 text-3xl font-extrabold">Что сделать сейчас</h2>
                             </div>
                             <p x-cloak x-show="copiedLabel" class="text-sm text-emerald-200">
                                 Скопировано: <span x-text="copiedLabel"></span>
@@ -235,7 +235,7 @@
                         <span class="eyebrow">Статус заказа</span>
                         <h2 class="mt-4 text-2xl font-bold">Доступ уже открыт</h2>
                         <p class="mt-4 text-sm leading-7 text-slate-300">
-                            Логин и пароль уже доступны на этой странице. Если письмо не пришло, проверьте папку со спамом или напишите в Telegram {{ $telegramContact }}.
+                            Логин и пароль уже есть на этой странице. Если письмо не пришло, проверьте папку со спамом или напишите в Telegram {{ $telegramContact }}.
                         </p>
                     </div>
                 @endif
@@ -252,11 +252,11 @@
                             <span class="summary-value">{{ $order->order_number }}</span>
                         </div>
                         <div class="summary-row">
-                            <span class="summary-label">Email покупателя</span>
+                            <span class="summary-label">Почта</span>
                             <span class="summary-value">{{ $order->customer_email }}</span>
                         </div>
                         <div class="summary-row">
-                            <span class="summary-label">Срок аренды</span>
+                            <span class="summary-label">Срок</span>
                             <span class="summary-value">{{ $order->periodLabel() }}</span>
                         </div>
                         <div class="summary-row">

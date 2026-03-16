@@ -25,7 +25,7 @@
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
                         <div class="absolute inset-x-0 bottom-0 p-6">
-                            <span class="label-chip-strong">Скриншот продукта</span>
+                            <span class="label-chip-strong">Интерфейс программы</span>
                         </div>
                     </div>
 
@@ -46,8 +46,8 @@
                     <div class="p-6 lg:p-8">
                         <div class="flex flex-wrap gap-2">
                             <span class="utility-pill">{{ $slotCount }} вариантов срока</span>
-                            <span class="utility-pill">Ручная оплата</span>
-                            <span class="utility-pill">Данные на сайте и на почту</span>
+                            <span class="utility-pill">Оплата по реквизитам</span>
+                            <span class="utility-pill">Доступ на сайте и на почту</span>
                         </div>
 
                         <div class="prose prose-invert mt-6 max-w-none prose-p:text-slate-300 prose-li:text-slate-300 prose-strong:text-white">
@@ -62,25 +62,25 @@
                         <p class="mt-3 text-2xl font-extrabold text-white">от {{ number_format($product->lowestPrice(), 0, ',', ' ') }} RUB</p>
                     </div>
                     <div class="panel-soft">
-                        <p class="text-sm text-slate-400">Подтверждение</p>
-                        <p class="mt-3 text-2xl font-extrabold text-white">Через Telegram</p>
+                        <p class="text-sm text-slate-400">Чек</p>
+                        <p class="mt-3 text-2xl font-extrabold text-white">В Telegram</p>
                     </div>
                     <div class="panel-soft">
                         <p class="text-sm text-slate-400">Выдача</p>
-                        <p class="mt-3 text-2xl font-extrabold text-white">После оплаты</p>
+                        <p class="mt-3 text-2xl font-extrabold text-white">После подтверждения</p>
                     </div>
                 </div>
             </div>
 
             <div class="space-y-6 sticky-panel">
                 <div class="glass-panel p-7">
-                    <span class="eyebrow">Карточка продукта</span>
+                    <span class="eyebrow">О программе</span>
                     <h1 class="mt-4 text-4xl font-extrabold">{{ $product->name }}</h1>
                     <p class="mt-4 text-base leading-8 text-slate-300">{{ $product->short_description }}</p>
 
                     <div class="mt-6 flex flex-wrap gap-2">
                         <span class="label-chip">Чек в Telegram</span>
-                        <span class="label-chip">Логин и пароль после оплаты</span>
+                        <span class="label-chip">Доступ после оплаты</span>
                     </div>
 
                     <div class="mt-6 summary-stack">
@@ -89,11 +89,11 @@
                             <span class="summary-value">от {{ number_format($product->lowestPrice(), 0, ',', ' ') }} RUB</span>
                         </div>
                         <div class="summary-row">
-                            <span class="summary-label">Сроки аренды</span>
+                            <span class="summary-label">Варианты</span>
                             <span class="summary-value">{{ $slotCount }} вариантов</span>
                         </div>
                         <div class="summary-row">
-                            <span class="summary-label">Куда отправить чек</span>
+                            <span class="summary-label">Чек отправить</span>
                             <span class="summary-value">{{ $settings->telegram_contact ?: '@unlockrental' }}</span>
                         </div>
                     </div>
@@ -102,7 +102,7 @@
                 <div class="glass-panel p-7">
                     <div class="flex items-center justify-between gap-4">
                         <div>
-                            <p class="text-sm text-slate-400">Доступные слоты</p>
+                            <p class="text-sm text-slate-400">Доступные сроки</p>
                             <h2 class="mt-2 text-2xl font-bold">Выберите подходящий срок</h2>
                         </div>
                     </div>
@@ -112,10 +112,10 @@
                             <div class="choice-card">
                                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                     <div>
-                                        <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Слот аренды</p>
+                                        <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Срок аренды</p>
                                         <h3 class="mt-2 text-2xl font-bold">{{ $slot->label() }}</h3>
                                         <p class="mt-2 text-sm leading-7 text-slate-300">
-                                            После оплаты логин и пароль появятся на странице заказа и придут на почту.
+                                            После подтверждения оплаты логин и пароль появятся на странице заказа и придут на почту.
                                         </p>
                                     </div>
 
@@ -132,7 +132,7 @@
                 </div>
 
                 <div class="muted-panel">
-                    <p class="text-lg font-semibold text-white">Как проходит выдача</p>
+                    <p class="text-lg font-semibold text-white">Как получить доступ</p>
                     <div class="mt-4 grid gap-3">
                         <div class="order-stage order-stage-complete">
                             <div class="order-stage-index">01</div>
@@ -152,7 +152,7 @@
                             <div class="order-stage-index">03</div>
                             <div>
                                 <p class="font-semibold text-white">Получение данных</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После подтверждения оплаты логин и пароль сразу появятся на странице заказа.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">Как только оплату подтвердят, логин и пароль появятся на странице заказа.</p>
                             </div>
                         </div>
                     </div>

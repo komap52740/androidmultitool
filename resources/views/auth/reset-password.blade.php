@@ -13,7 +13,7 @@
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
         <div>
-            <label class="field-label" for="email">Email</label>
+            <label class="field-label" for="email">Почта</label>
             <input id="email" class="field-input" type="email" name="email" value="{{ old('email', $request->email) }}" required autofocus autocomplete="username">
             @error('email')
                 <p class="field-error">{{ $message }}</p>

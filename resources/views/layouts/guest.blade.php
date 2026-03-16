@@ -25,11 +25,11 @@
                         </a>
 
                         <h1 class="mt-10 text-5xl font-extrabold leading-[0.95] text-white">
-                            Клиентский кабинет для заказов, оплаты и получения доступа.
+                            Кабинет, где хранятся ваши заказы и доступы.
                         </h1>
 
                         <p class="mt-6 max-w-xl text-base leading-8 text-slate-300">
-                            После заказа у вас будет страница, где можно посмотреть оплату, статус заказа и данные для входа.
+                            После заказа здесь будут оплата, статус и данные для входа.
                         </p>
                     </div>
 
@@ -40,11 +40,11 @@
                         </div>
                         <div class="panel-soft">
                             <p class="text-sm text-slate-400">Выдача</p>
-                            <p class="mt-3 text-xl font-bold text-white">На сайте и email</p>
+                            <p class="mt-3 text-xl font-bold text-white">На сайте и на почту</p>
                         </div>
                         <div class="panel-soft">
                             <p class="text-sm text-slate-400">Контроль</p>
-                            <p class="mt-3 text-xl font-bold text-white">Через кабинет</p>
+                            <p class="mt-3 text-xl font-bold text-white">Всё под рукой</p>
                         </div>
                     </div>
                 </div>

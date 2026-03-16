@@ -1,23 +1,32 @@
+@php
+    $recipient = $settings->payment_recipient_name ?: 'указан на странице заказа';
+    $bank = $settings->payment_bank_name ?: 'указан на странице заказа';
+    $card = $settings->payment_card_number ?: 'указана на странице заказа';
+    $sbp = $settings->sbp_phone ?: 'если нужен, он будет на странице заказа';
+@endphp
+
 <x-mail::message>
 # Заказ принят
 
-Заказ **{{ $order->order_number }}** на продукт **{{ $order->product->name }}** успешно создан.
+Заказ **{{ $order->order_number }}** по программе **{{ $order->product->name }}** уже создан.
 
-- Период аренды: **{{ $order->periodLabel() }}**
+- Срок: **{{ $order->periodLabel() }}**
 - Сумма к оплате: **{{ number_format($order->amount, 0, ',', ' ') }} RUB**
-- Получатель: **{{ $settings->payment_recipient_name ?: 'укажите в админке' }}**
-- Банк: **{{ $settings->payment_bank_name ?: 'укажите в админке' }}**
-- Карта: **{{ $settings->payment_card_number ?: 'укажите в админке' }}**
-- СБП: **{{ $settings->sbp_phone ?: 'не указан' }}**
+- Получатель: **{{ $recipient }}**
+- Банк: **{{ $bank }}**
+- Карта: **{{ $card }}**
+- СБП: **{{ $sbp }}**
 
-Переведите деньги и пришлите чек в Telegram **{{ $settings->telegram_contact ?: '@unlockrental' }}**.
+Оплатите заказ и отправьте чек в Telegram **{{ $settings->telegram_contact ?: '@unlockrental' }}**.
 
 <x-mail::button :url="route('orders.show', $order->public_id)">
-Открыть заказ
+Открыть страницу заказа
 </x-mail::button>
 
-После подтверждения оплаты данные для входа будут отправлены на этот адрес.
+Если в письме не хватает реквизитов, откройте страницу заказа. Там всегда показаны актуальные данные.
 
-С уважением,<br>
+После подтверждения оплаты логин и пароль появятся на странице заказа и придут на эту почту.
+
+Спасибо,<br>
 {{ config('app.name') }}
 </x-mail::message>

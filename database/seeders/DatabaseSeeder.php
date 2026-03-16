@@ -38,8 +38,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'UnlockTool Xiaomi',
                 'slug' => 'unlocktool-xiaomi',
-                'short_description' => 'UnlockTool для Xiaomi на несколько часов, дней или месяц.',
-                'description' => '<p>Подходит, если программа нужна под конкретную работу, а не на постоянной основе.</p><p>После оплаты логин и пароль появятся на странице заказа и придут на почту.</p>',
+                'short_description' => 'Доступ к UnlockTool для Xiaomi на нужный срок.',
+                'description' => '<p>Подходит, если программа нужна под конкретную работу или короткий объем задач.</p><p>После подтверждения оплаты логин и пароль появятся на странице заказа и придут на почту.</p>',
                 'screenshots' => ['products/unlocktool-xiaomi.svg'],
                 'duration_6_hours' => 6,
                 'price_6_hours' => 0,
@@ -60,8 +60,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'FRP Samsung',
                 'slug' => 'frp-samsung',
-                'short_description' => 'Доступ к FRP Samsung на нужный срок без подписки.',
-                'description' => '<p>Подходит, если программа нужна на одну работу или на короткий срок.</p><p>Оформляете заказ, оплачиваете по реквизитам и получаете логин с паролем после подтверждения оплаты.</p>',
+                'short_description' => 'FRP Samsung на нужный срок без лишних подписок.',
+                'description' => '<p>Удобно, когда доступ нужен под одну работу или на короткий период.</p><p>После подтверждения оплаты логин и пароль появятся на странице заказа и придут на почту.</p>',
                 'screenshots' => ['products/frp-samsung.svg'],
                 'duration_6_hours' => 6,
                 'price_6_hours' => 0,
@@ -82,8 +82,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'DFT Pro Huawei',
                 'slug' => 'dft-pro-huawei',
-                'short_description' => 'DFT Pro для Huawei и Honor на несколько часов, дней или месяц.',
-                'description' => '<p>Удобно, когда программа нужна время от времени, а не на постоянной основе.</p><p>После оплаты логин и пароль будут на странице заказа и придут на почту.</p>',
+                'short_description' => 'DFT Pro для Huawei и Honor на нужный срок.',
+                'description' => '<p>Подходит, если программа нужна время от времени, а не на постоянной основе.</p><p>После подтверждения оплаты логин и пароль появятся на странице заказа и придут на почту.</p>',
                 'screenshots' => ['products/dft-pro-huawei.svg'],
                 'duration_6_hours' => 6,
                 'price_6_hours' => 0,

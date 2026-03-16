@@ -1,9 +1,9 @@
 <x-guest-layout>
     <div>
         <span class="eyebrow">Регистрация</span>
-        <h1 class="mt-4 text-3xl font-extrabold">Создание клиентского кабинета</h1>
+        <h1 class="mt-4 text-3xl font-extrabold">Создать аккаунт</h1>
         <p class="mt-3 text-sm leading-7 text-slate-300">
-            Аккаунт поможет быстрее оформлять заказы и отслеживать выдачу доступа по каждому продукту.
+            Аккаунт нужен, чтобы не терять заказы и быстро открывать доступ после оплаты.
         </p>
     </div>
 
@@ -19,7 +19,7 @@
         </div>
 
         <div>
-            <label class="field-label" for="email">Email</label>
+            <label class="field-label" for="email">Почта</label>
             <input id="email" class="field-input" type="email" name="email" value="{{ old('email') }}" required autocomplete="username">
             @error('email')
                 <p class="field-error">{{ $message }}</p>

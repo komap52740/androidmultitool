@@ -12,14 +12,14 @@
             <div class="product-overlay"></div>
 
             <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
-                <span class="label-chip-strong mono">{{ $slots->count() }} срока</span>
+                <span class="label-chip-strong mono">{{ $slots->count() }} вариантов</span>
                 <span class="label-chip bg-slate-950/80 text-white">от {{ number_format($product->lowestPrice(), 0, ',', ' ') }} RUB</span>
             </div>
 
             @if ($firstSlot)
                 <div class="absolute inset-x-0 bottom-0 p-4">
                     <div class="rounded-2xl border border-white/10 bg-slate-950/75 px-4 py-3 backdrop-blur-sm">
-                        <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Первый доступный слот</p>
+                        <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Минимальный срок</p>
                         <p class="mt-2 text-base font-semibold text-white">{{ $firstSlot->label() }}</p>
                     </div>
                 </div>
@@ -47,7 +47,7 @@
             <div class="mt-6 grid gap-3 sm:grid-cols-2">
                 <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                     <p class="text-sm text-slate-400">Выдача доступа</p>
-                    <p class="mt-2 text-sm font-semibold text-white">На сайте и по email</p>
+                    <p class="mt-2 text-sm font-semibold text-white">На сайте и на почту</p>
                 </div>
                 <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                     <p class="text-sm text-slate-400">Оплата</p>
@@ -56,7 +56,7 @@
             </div>
 
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ route('products.show', $product->slug) }}" class="cta-primary">Открыть товар</a>
+                <a href="{{ route('products.show', $product->slug) }}" class="cta-primary">Подробнее</a>
                 @if ($firstSlot)
                     <a href="{{ route('orders.create', ['product' => $product->slug, 'slot' => $firstSlot->id]) }}" class="cta-secondary">Оформить заказ</a>
                 @endif

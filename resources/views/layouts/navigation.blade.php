@@ -8,14 +8,14 @@
 
                 <div class="hidden items-center gap-6 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="!border-transparent !text-slate-300 hover:!text-white">
-                        {{ __('Dashboard') }}
+                        Заказы
                     </x-nav-link>
                     <x-nav-link :href="route('products.index')" :active="request()->routeIs('products.*')" class="!border-transparent !text-slate-300 hover:!text-white">
-                        {{ __('Catalog') }}
+                        Каталог
                     </x-nav-link>
                     @if (Auth::user()->is_admin)
                         <a href="{{ url('/admin') }}" class="text-sm font-medium text-amber-200 transition hover:text-amber-100">
-                            Админка
+                            Панель управления
                         </a>
                     @endif
                 </div>
@@ -23,12 +23,12 @@
 
             <div class="hidden items-center gap-3 sm:flex">
                 <a href="{{ route('profile.edit') }}" class="rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-white/20 hover:text-white">
-                    {{ __('Profile') }}
+                    Профиль
                 </a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-amber-300">
-                        {{ __('Log Out') }}
+                        Выйти
                     </button>
                 </form>
             </div>
@@ -50,7 +50,7 @@
                 <a href="{{ route('dashboard') }}" class="block rounded-2xl px-4 py-3 hover:bg-white/5">Личный кабинет</a>
                 <a href="{{ route('products.index') }}" class="block rounded-2xl px-4 py-3 hover:bg-white/5">Каталог</a>
                 @if (Auth::user()->is_admin)
-                    <a href="{{ url('/admin') }}" class="block rounded-2xl px-4 py-3 hover:bg-white/5">Админка</a>
+                    <a href="{{ url('/admin') }}" class="block rounded-2xl px-4 py-3 hover:bg-white/5">Панель управления</a>
                 @endif
                 <a href="{{ route('profile.edit') }}" class="block rounded-2xl px-4 py-3 hover:bg-white/5">Профиль</a>
                 <form method="POST" action="{{ route('logout') }}">

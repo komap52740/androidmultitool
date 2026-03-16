@@ -26,14 +26,14 @@
         <div class="grid gap-6 lg:grid-cols-[1.08fr_.92fr]">
             <div>
                 <span class="eyebrow">Каталог программ</span>
-                <h1 class="section-title mt-4">Выберите доступ по продукту, сроку и стоимости</h1>
+                <h1 class="section-title mt-4">Программы в аренду</h1>
                 <p class="section-copy">
-                    У каждой программы свои сроки аренды. Выбираете нужный вариант, оплачиваете и получаете логин с паролем после подтверждения оплаты.
+                    Выбираете нужный продукт, срок и стоимость. После подтверждения оплаты доступ появится на сайте и придёт на почту.
                 </p>
 
                 <div class="mt-6 flex flex-wrap gap-2">
                     <span class="utility-pill">{{ $products->count() }} программ</span>
-                    <span class="utility-pill">{{ $slotCount }} слотов аренды</span>
+                    <span class="utility-pill">{{ $slotCount }} вариантов аренды</span>
                     <span class="utility-pill">Ручная оплата по реквизитам</span>
                 </div>
             </div>
@@ -52,12 +52,12 @@
                     <div class="panel-soft">
                         <p class="text-sm text-slate-400">Найдено позиций</p>
                         <p class="mt-2 text-3xl font-extrabold text-white" x-text="visibleCount"></p>
-                        <p class="mt-2 text-sm text-slate-300">карточек совпадает с поиском</p>
+                        <p class="mt-2 text-sm text-slate-300">подходят под запрос</p>
                     </div>
                     <div class="panel-soft">
                         <p class="text-sm text-slate-400">Выдача доступа</p>
                         <p class="mt-2 text-3xl font-extrabold text-white">После оплаты</p>
-                        <p class="mt-2 text-sm text-slate-300">данные появляются на сайте и уходят на email</p>
+                        <p class="mt-2 text-sm text-slate-300">данные появляются на сайте и приходят на почту</p>
                     </div>
                 </div>
             </div>
@@ -79,7 +79,7 @@
             x-show="visibleCount === 0"
             class="mt-8 muted-panel text-center text-sm leading-7 text-slate-300"
         >
-            По вашему запросу ничего не найдено. Попробуйте изменить название программы или убрать часть запроса.
+            Ничего не нашли по этому запросу. Попробуйте другое название программы.
         </div>
     </section>
 </x-public-layout>

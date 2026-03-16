@@ -13,7 +13,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ $title ?? config('app.name') }}</title>
-        <meta name="description" content="{{ $description ?? 'Аренда программ для ремонта телефонов с оплатой переводом и выдачей логина и пароля после оплаты.' }}">
+        <meta name="description" content="{{ $description ?? 'Аренда сервисных программ для ремонта телефонов. Выберите срок, оплатите переводом и получите доступ на сайте и на почту.' }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
@@ -28,8 +28,8 @@
                 <div class="section-shell flex flex-col gap-3 py-3 text-sm lg:flex-row lg:items-center lg:justify-between">
                     <div class="flex flex-wrap gap-2">
                         <span class="utility-pill">Ручная оплата</span>
-                        <span class="utility-pill">Выдача на сайте и на почту</span>
-                        <span class="utility-pill">Слоты по часам, дням и месяцам</span>
+                        <span class="utility-pill">Доступ на сайте и на почту</span>
+                        <span class="utility-pill">Сроки от часов до месяца</span>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-slate-300">
@@ -71,7 +71,7 @@
                             <a href="{{ route('dashboard') }}" class="hidden sm:inline-flex cta-secondary">Личный кабинет</a>
                         @else
                             <a href="{{ route('login') }}" class="hidden sm:inline-flex cta-secondary">Вход</a>
-                            <a href="{{ route('products.index') }}" class="hidden sm:inline-flex cta-primary">Подобрать доступ</a>
+                            <a href="{{ route('products.index') }}" class="hidden sm:inline-flex cta-primary">Открыть каталог</a>
                         @endauth
 
                         <button
@@ -129,13 +129,13 @@
                     <div>
                         <x-application-logo class="text-2xl" />
                         <p class="mt-4 max-w-xl text-sm leading-7 text-slate-400">
-                            Здесь можно взять программу на несколько часов, дней или месяц. После заказа вы увидите реквизиты для оплаты, а после подтверждения получите логин и пароль на странице заказа и на почту.
+                            UnlockRental - сервис аренды программ для ремонта телефонов. После заказа вы сразу увидите сумму и реквизиты, а после подтверждения оплаты получите логин и пароль на странице заказа и на почту.
                         </p>
 
                         <div class="mt-5 flex flex-wrap gap-2">
-                            <span class="utility-pill">Без онлайн-кассы</span>
+                            <span class="utility-pill">На нужный срок</span>
                             <span class="utility-pill">Оплата по реквизитам</span>
-                            <span class="utility-pill">Чек через Telegram</span>
+                            <span class="utility-pill">Поддержка в Telegram</span>
                         </div>
                     </div>
 
@@ -155,7 +155,7 @@
                         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Поддержка</p>
                         <div class="mt-5 grid gap-3 text-sm text-slate-300">
                             <p>Telegram: <span class="font-semibold text-white">{{ $telegramContact }}</span></p>
-                            <p>Email: <span class="font-semibold text-white">{{ $supportEmail }}</span></p>
+                            <p>Почта: <span class="font-semibold text-white">{{ $supportEmail }}</span></p>
                             <p>Оплата: <span class="font-semibold text-white">СБП / карта</span></p>
                             @if ($settings->payment_bank_name)
                                 <p>Банк: <span class="font-semibold text-white">{{ $settings->payment_bank_name }}</span></p>

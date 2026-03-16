@@ -25,7 +25,7 @@ class OrderCreatedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Заказ {$this->order->order_number} создан",
+            subject: "Заказ {$this->order->order_number} принят",
         );
     }
 

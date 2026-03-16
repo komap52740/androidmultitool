@@ -4,11 +4,11 @@
             <div>
                 <p class="eyebrow">Личный кабинет</p>
                 <h2 class="mt-3 text-3xl font-bold text-white">
-                    Мои заказы
+                    Ваши заказы
                 </h2>
             </div>
             <a href="{{ route('products.index') }}" class="cta-secondary">
-                Перейти в каталог
+                Открыть каталог
             </a>
         </div>
     </x-slot>
@@ -16,7 +16,7 @@
     <div class="section-shell py-10">
         @if ($orders->isEmpty())
             <div class="glass-panel p-8 text-center text-slate-300">
-                Пока заказов нет. Создайте первый заказ в каталоге, и он появится здесь.
+                Заказов пока нет. Как только оформите первый, он появится здесь.
             </div>
         @else
             <div class="grid gap-5">
@@ -32,7 +32,7 @@
                                 </div>
                                 <h3 class="text-2xl font-bold">{{ $order->product->name }}</h3>
                                 <p class="text-sm text-slate-300">
-                                    Период: {{ $order->periodLabel() }} · Сумма: {{ number_format($order->amount, 0, ',', ' ') }} RUB
+                                    Срок: {{ $order->periodLabel() }} · Сумма: {{ number_format($order->amount, 0, ',', ' ') }} RUB
                                 </p>
                                 @if ($order->access_expires_at)
                                     <p class="text-sm text-slate-400">

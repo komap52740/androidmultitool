@@ -25,7 +25,7 @@ class OrderAccessGrantedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Доступ к {$this->order->product->name} активирован",
+            subject: "Доступ открыт: {$this->order->product->name}",
         );
     }
 

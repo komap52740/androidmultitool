@@ -42,7 +42,7 @@
                         <div class="mt-6 grid gap-4 sm:grid-cols-2">
                             <div class="panel-soft">
                                 <p class="text-sm text-slate-400">После оплаты</p>
-                                <p class="mt-2 text-base font-semibold text-white">Данные видны на странице заказа</p>
+                                <p class="mt-2 text-base font-semibold text-white">Доступ появится на странице заказа</p>
                             </div>
                             <div class="panel-soft">
                                 <p class="text-sm text-slate-400">Дополнительно</p>
@@ -72,7 +72,7 @@
                         <div class="order-stage">
                             <div class="order-stage-index">03</div>
                             <div>
-                                <p class="font-semibold text-white">Откроется доступ</p>
+                                <p class="font-semibold text-white">Доступ откроется</p>
                                 <p class="mt-1 text-sm leading-7 text-slate-300">После подтверждения оплаты на странице заказа появятся логин, пароль и срок действия.</p>
                             </div>
                         </div>
@@ -102,7 +102,7 @@
                             </div>
                             <div class="summary-row py-0">
                                 <span class="summary-label">Срок</span>
-                                <span class="summary-value" x-text="selectedSlot ? selectedSlot.label : 'Выберите слот'"></span>
+                                <span class="summary-value" x-text="selectedSlot ? selectedSlot.label : 'Выберите срок'"></span>
                             </div>
                             <div class="summary-row py-0">
                                 <span class="summary-label">Сумма</span>
@@ -121,7 +121,7 @@
                     </div>
 
                     <div>
-                        <label class="field-label" for="customer_email">Email</label>
+                        <label class="field-label" for="customer_email">Почта</label>
                         <input id="customer_email" name="customer_email" type="email" class="field-input" value="{{ old('customer_email', auth()->user()->email ?? '') }}" placeholder="name@example.com">
                         <p class="mt-2 text-sm text-slate-400">На этот адрес придут логин и пароль после подтверждения оплаты.</p>
                         @error('customer_email')
@@ -131,7 +131,7 @@
 
                     <div>
                         <div class="flex items-center justify-between gap-4">
-                            <p class="field-label mb-0">Слот аренды</p>
+                            <p class="field-label mb-0">Срок аренды</p>
                             <span class="text-sm text-slate-400" x-text="selectedSlot ? selectedSlot.price_formatted : ''"></span>
                         </div>
 
@@ -152,7 +152,7 @@
                                     <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Срок доступа</p>
                                     <p class="mt-2 text-xl font-bold">{{ $slot->label() }}</p>
                                     <p class="mt-3 text-sm font-semibold text-white">{{ number_format($slot->price, 0, ',', ' ') }} RUB</p>
-                                    <p class="mt-3 text-sm leading-7 text-slate-400">После оплаты данные для входа появятся на странице заказа.</p>
+                                    <p class="mt-3 text-sm leading-7 text-slate-400">После оплаты данные для входа появятся на странице заказа и придут на почту.</p>
                                 </label>
                             @endforeach
                         </div>
@@ -180,11 +180,11 @@
                     </div>
 
                     <div class="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5 text-sm leading-7 text-slate-300">
-                        Реквизиты появятся сразу после создания заказа. Дальше остаётся только оплатить и отправить чек.
+                        После заказа откроется страница с суммой, реквизитами и номером заказа. Дальше останется оплатить и отправить чек.
                     </div>
 
                     <button type="submit" class="cta-primary w-full">
-                        Создать заказ и получить реквизиты
+                        Создать заказ
                     </button>
                 </form>
             </div>
