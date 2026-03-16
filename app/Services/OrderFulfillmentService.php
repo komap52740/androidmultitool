@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\OrderStatus;
+use App\Models\Account;
 use App\Mail\OrderAccessGrantedMail;
 use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
@@ -15,9 +16,9 @@ class OrderFulfillmentService
         protected AccountAllocator $accountAllocator,
     ) {}
 
-    public function confirmPayment(Order $order): Order
+    public function confirmPayment(Order $order, ?Account $selectedAccount = null): Order
     {
-        $fulfilledOrder = DB::transaction(function () use ($order): Order {
+        $fulfilledOrder = DB::transaction(function () use ($order, $selectedAccount): Order {
             /** @var Order $order */
             $order = Order::query()
                 ->with('product')
@@ -28,7 +29,9 @@ class OrderFulfillmentService
                 return $order->loadMissing('account', 'product');
             }
 
-            $account = $this->accountAllocator->reserveForOrder($order);
+            $account = $selectedAccount
+                ? $this->accountAllocator->reserveSelectedForOrder($order, $selectedAccount)
+                : $this->accountAllocator->reserveForOrder($order);
 
             $order->forceFill([
                 'account_id' => $account->id,

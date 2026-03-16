@@ -13,6 +13,7 @@ use App\Services\OrderFulfillmentService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
+use RuntimeException;
 use Tests\TestCase;
 
 class OrderFulfillmentTest extends TestCase
@@ -158,5 +159,91 @@ class OrderFulfillmentTest extends TestCase
         $this->assertTrue($order->access_expires_at->equalTo($frozenNow->copy()->addMonthsNoOverflow(2)));
 
         $this->travelBack();
+    }
+
+    public function test_payment_confirmation_can_assign_selected_account_manually(): void
+    {
+        Mail::fake();
+
+        $product = Product::factory()->create();
+        $product->slots()->delete();
+        $slot = $product->slots()->create([
+            'duration_value' => 24,
+            'duration_unit' => DurationUnit::Hours,
+            'price' => 650,
+            'sort_order' => 1,
+        ]);
+
+        $firstAccount = Account::factory()->create([
+            'product_id' => $product->id,
+            'username' => 'auto_candidate',
+            'status' => AccountStatus::Available,
+        ]);
+
+        $selectedAccount = Account::factory()->create([
+            'product_id' => $product->id,
+            'username' => 'manual_choice',
+            'status' => AccountStatus::Available,
+        ]);
+
+        $order = Order::factory()->create([
+            'product_id' => $product->id,
+            'product_slot_id' => $slot->id,
+            'period' => 'slot_' . $slot->id,
+            'period_label' => $slot->label(),
+            'period_duration_value' => $slot->duration_value,
+            'period_duration_unit' => $slot->duration_unit,
+            'period_duration_hours' => $slot->estimatedHours(),
+            'amount' => 650,
+            'status' => OrderStatus::Pending,
+        ]);
+
+        app(OrderFulfillmentService::class)->confirmPayment($order, $selectedAccount);
+
+        $order->refresh();
+        $firstAccount->refresh();
+        $selectedAccount->refresh();
+
+        $this->assertSame($selectedAccount->id, $order->account_id);
+        $this->assertSame(AccountStatus::Available, $firstAccount->status);
+        $this->assertSame(AccountStatus::Assigned, $selectedAccount->status);
+        $this->assertSame($order->id, $selectedAccount->assigned_to_order_id);
+    }
+
+    public function test_payment_confirmation_rejects_manual_account_from_another_product(): void
+    {
+        Mail::fake();
+
+        $product = Product::factory()->create();
+        $product->slots()->delete();
+        $slot = $product->slots()->create([
+            'duration_value' => 24,
+            'duration_unit' => DurationUnit::Hours,
+            'price' => 650,
+            'sort_order' => 1,
+        ]);
+
+        $otherProduct = Product::factory()->create();
+        $otherAccount = Account::factory()->create([
+            'product_id' => $otherProduct->id,
+            'status' => AccountStatus::Available,
+        ]);
+
+        $order = Order::factory()->create([
+            'product_id' => $product->id,
+            'product_slot_id' => $slot->id,
+            'period' => 'slot_' . $slot->id,
+            'period_label' => $slot->label(),
+            'period_duration_value' => $slot->duration_value,
+            'period_duration_unit' => $slot->duration_unit,
+            'period_duration_hours' => $slot->estimatedHours(),
+            'amount' => 650,
+            'status' => OrderStatus::Pending,
+        ]);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Выбранный аккаунт не относится к этому товару.');
+
+        app(OrderFulfillmentService::class)->confirmPayment($order, $otherAccount);
     }
 }

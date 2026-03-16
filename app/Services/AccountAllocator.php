@@ -44,6 +44,36 @@ class AccountAllocator
             throw new RuntimeException('Для этого товара сейчас нет свободных аккаунтов.');
         }
 
+        return $this->assignAccountToOrder($account, $order);
+    }
+
+    public function reserveSelectedForOrder(Order $order, Account $account): Account
+    {
+        $this->releaseExpiredAccountsFor($order->product);
+
+        /** @var Account|null $account */
+        $account = Account::query()
+            ->whereKey($account->id)
+            ->lockForUpdate()
+            ->first();
+
+        if (! $account) {
+            throw new RuntimeException('Выбранный аккаунт не найден.');
+        }
+
+        if ($account->product_id !== $order->product_id) {
+            throw new RuntimeException('Выбранный аккаунт не относится к этому товару.');
+        }
+
+        if ($account->status !== AccountStatus::Available) {
+            throw new RuntimeException('Выбранный аккаунт сейчас недоступен.');
+        }
+
+        return $this->assignAccountToOrder($account, $order);
+    }
+
+    protected function assignAccountToOrder(Account $account, Order $order): Account
+    {
         $account->forceFill([
             'status' => AccountStatus::Assigned,
             'assigned_to_order_id' => $order->id,

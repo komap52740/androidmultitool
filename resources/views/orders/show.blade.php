@@ -9,6 +9,7 @@
         class="section-shell py-12"
         x-data="{
             copiedLabel: '',
+            shouldPoll: @js($order->status->value !== 'completed' && ! $order->account),
             copy(text, label) {
                 if (!text) {
                     return;
@@ -19,7 +20,19 @@
                     setTimeout(() => this.copiedLabel = '', 1800);
                 });
             },
+            startPolling() {
+                if (!this.shouldPoll) {
+                    return;
+                }
+
+                setInterval(() => {
+                    if (document.visibilityState === 'visible') {
+                        window.location.reload();
+                    }
+                }, 15000);
+            },
         }"
+        x-init="startPolling()"
     >
         <div class="grid gap-8 lg:grid-cols-[1fr_.95fr]">
             <div class="space-y-6">
@@ -150,6 +163,10 @@
                             @else
                                 <p>После оплаты отправьте чек без ожидания, чтобы заказ быстрее подтвердили.</p>
                             @endif
+
+                            <p class="mt-3 text-amber-100/90">
+                                Эта страница проверяет статус автоматически. После подтверждения здесь появятся логин и пароль.
+                            </p>
 
                             @if ($telegramUrl)
                                 <a href="{{ $telegramUrl }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex cta-primary">

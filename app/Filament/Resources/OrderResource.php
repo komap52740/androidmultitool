@@ -2,10 +2,13 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\AccountStatus;
 use App\Enums\OrderStatus;
 use App\Filament\Resources\OrderResource\Pages;
+use App\Models\Account;
 use App\Models\Order;
 use App\Models\Product;
+use App\Services\AccountAllocator;
 use App\Services\OrderFulfillmentService;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Placeholder;
@@ -19,6 +22,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use RuntimeException;
 use Throwable;
 
 class OrderResource extends Resource
@@ -187,13 +191,47 @@ class OrderResource extends Resource
                     ->color('success')
                     ->visible(fn (Order $record): bool => $record->status !== OrderStatus::Completed)
                     ->requiresConfirmation()
-                    ->action(function (Order $record, OrderFulfillmentService $service): void {
+                    ->fillForm([
+                        'assignment_mode' => 'auto',
+                    ])
+                    ->form([
+                        Select::make('assignment_mode')
+                            ->label('Выдача аккаунта')
+                            ->options([
+                                'auto' => 'Автоматически выбрать свободный',
+                                'manual' => 'Выбрать вручную из базы',
+                            ])
+                            ->default('auto')
+                            ->live()
+                            ->required(),
+                        Select::make('account_id')
+                            ->label('Аккаунт из базы')
+                            ->helperText('В списке только свободные аккаунты выбранного товара.')
+                            ->options(fn (?Order $record): array => $record ? static::availableAccountOptions($record) : [])
+                            ->searchable()
+                            ->preload()
+                            ->visible(fn (Get $get): bool => $get('assignment_mode') === 'manual')
+                            ->required(fn (Get $get): bool => $get('assignment_mode') === 'manual'),
+                    ])
+                    ->action(function (Order $record, array $data, OrderFulfillmentService $service): void {
                         try {
-                            $service->confirmPayment($record);
+                            $selectedAccount = filled($data['account_id'] ?? null)
+                                ? Account::query()->find($data['account_id'])
+                                : null;
+
+                            if (($data['assignment_mode'] ?? 'auto') === 'manual' && ! $selectedAccount) {
+                                throw new RuntimeException('Выбранный аккаунт не найден.');
+                            }
+
+                            $service->confirmPayment($record, $selectedAccount);
 
                             Notification::make()
                                 ->title('Оплата подтверждена')
-                                ->body('Аккаунт выдан и письмо отправлено клиенту.')
+                                ->body(
+                                    ($data['assignment_mode'] ?? 'auto') === 'manual'
+                                        ? 'Аккаунт назначен вручную и письмо отправлено клиенту.'
+                                        : 'Свободный аккаунт назначен автоматически и письмо отправлено клиенту.'
+                                )
                                 ->success()
                                 ->send();
                         } catch (Throwable $exception) {
@@ -221,6 +259,27 @@ class OrderResource extends Resource
             ->count();
 
         return $count > 0 ? (string) $count : null;
+    }
+
+    protected static function availableAccountOptions(Order $record): array
+    {
+        if (blank($record->product_id)) {
+            return [];
+        }
+
+        $record->loadMissing('product');
+
+        if ($record->product) {
+            app(AccountAllocator::class)->releaseExpiredAccountsFor($record->product);
+        }
+
+        return Account::query()
+            ->where('product_id', $record->product_id)
+            ->where('status', AccountStatus::Available)
+            ->orderBy('id')
+            ->get()
+            ->mapWithKeys(fn (Account $account): array => [$account->id => $account->username])
+            ->all();
     }
 
     public static function getPages(): array
