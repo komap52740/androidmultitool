@@ -47,7 +47,7 @@
                         <div class="flex flex-wrap gap-2">
                             <span class="utility-pill">{{ $slotCount }} вариантов срока</span>
                             <span class="utility-pill">Ручная оплата</span>
-                            <span class="utility-pill">Данные на сайте и email</span>
+                            <span class="utility-pill">Данные на сайте и на почту</span>
                         </div>
 
                         <div class="prose prose-invert mt-6 max-w-none prose-p:text-slate-300 prose-li:text-slate-300 prose-strong:text-white">
@@ -80,7 +80,7 @@
 
                     <div class="mt-6 flex flex-wrap gap-2">
                         <span class="label-chip">Чек в Telegram</span>
-                        <span class="label-chip">Доступ после проверки оплаты</span>
+                        <span class="label-chip">Логин и пароль после оплаты</span>
                     </div>
 
                     <div class="mt-6 summary-stack">
@@ -115,7 +115,7 @@
                                         <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Слот аренды</p>
                                         <h3 class="mt-2 text-2xl font-bold">{{ $slot->label() }}</h3>
                                         <p class="mt-2 text-sm leading-7 text-slate-300">
-                                            После проверки перевода данные для входа появятся на странице заказа и будут отправлены на email.
+                                            После оплаты логин и пароль появятся на странице заказа и придут на почту.
                                         </p>
                                     </div>
 
@@ -138,21 +138,21 @@
                             <div class="order-stage-index">01</div>
                             <div>
                                 <p class="font-semibold text-white">Создание заказа</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">Клиент указывает email и выбирает слот аренды.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">Указываете почту и выбираете срок аренды.</p>
                             </div>
                         </div>
                         <div class="order-stage order-stage-active">
                             <div class="order-stage-index">02</div>
                             <div>
                                 <p class="font-semibold text-white">Отправка чека</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода достаточно отправить чек в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода отправляете чек в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.</p>
                             </div>
                         </div>
                         <div class="order-stage">
                             <div class="order-stage-index">03</div>
                             <div>
                                 <p class="font-semibold text-white">Получение данных</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После проверки платежа логин и пароль сразу появляются на странице заказа.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После подтверждения оплаты логин и пароль сразу появятся на странице заказа.</p>
                             </div>
                         </div>
                     </div>

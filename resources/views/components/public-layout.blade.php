@@ -13,7 +13,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ $title ?? config('app.name') }}</title>
-        <meta name="description" content="{{ $description ?? 'Аренда сервисных программ с оплатой переводом, выбором срока доступа и выдачей данных на сайте и по email.' }}">
+        <meta name="description" content="{{ $description ?? 'Аренда программ для ремонта телефонов с оплатой переводом и выдачей логина и пароля после оплаты.' }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
@@ -28,7 +28,7 @@
                 <div class="section-shell flex flex-col gap-3 py-3 text-sm lg:flex-row lg:items-center lg:justify-between">
                     <div class="flex flex-wrap gap-2">
                         <span class="utility-pill">Ручная оплата</span>
-                        <span class="utility-pill">Выдача на сайте и email</span>
+                        <span class="utility-pill">Выдача на сайте и на почту</span>
                         <span class="utility-pill">Слоты по часам, дням и месяцам</span>
                     </div>
 
@@ -129,7 +129,7 @@
                     <div>
                         <x-application-logo class="text-2xl" />
                         <p class="mt-4 max-w-xl text-sm leading-7 text-slate-400">
-                            UnlockRental помогает быстро получить доступ к сервисным программам на нужный срок. После оформления заказа вы сразу видите реквизиты для оплаты, а данные для входа появляются на странице заказа и приходят на email.
+                            Здесь можно взять программу на несколько часов, дней или месяц. После заказа вы увидите реквизиты для оплаты, а после подтверждения получите логин и пароль на странице заказа и на почту.
                         </p>
 
                         <div class="mt-5 flex flex-wrap gap-2">

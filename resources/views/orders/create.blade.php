@@ -46,7 +46,7 @@
                             </div>
                             <div class="panel-soft">
                                 <p class="text-sm text-slate-400">Дополнительно</p>
-                                <p class="mt-2 text-base font-semibold text-white">Логин и пароль уходят на email</p>
+                                <p class="mt-2 text-base font-semibold text-white">Логин и пароль придут на почту</p>
                             </div>
                         </div>
                     </div>
@@ -58,8 +58,8 @@
                         <div class="order-stage order-stage-complete">
                             <div class="order-stage-index">01</div>
                             <div>
-                                <p class="font-semibold text-white">Система покажет реквизиты</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">На странице заказа появятся сумма, номер заказа, карта и СБП для перевода.</p>
+                                <p class="font-semibold text-white">Появятся реквизиты</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">На странице заказа будут сумма, номер заказа, карта и СБП для перевода.</p>
                             </div>
                         </div>
                         <div class="order-stage order-stage-active">
@@ -72,8 +72,8 @@
                         <div class="order-stage">
                             <div class="order-stage-index">03</div>
                             <div>
-                                <p class="font-semibold text-white">Доступ появится автоматически</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После проверки платежа на странице заказа появятся логин, пароль и срок действия доступа.</p>
+                                <p class="font-semibold text-white">Откроется доступ</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После подтверждения оплаты на странице заказа появятся логин, пароль и срок действия.</p>
                             </div>
                         </div>
                     </div>
@@ -82,8 +82,8 @@
                 <div class="muted-panel">
                     <p class="text-lg font-semibold text-white">Что важно указать</p>
                     <div class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
-                        <p>Email нужен, чтобы отправить вам данные для входа.</p>
-                        <p>Имя помогает быстрее сопоставить перевод с чеком, если оплат много.</p>
+                        <p>Почта нужна, чтобы отправить вам данные для входа.</p>
+                        <p>Имя поможет быстрее найти ваш платеж, если оплат много.</p>
                         <p>Оплата проходит переводом по реквизитам, без онлайн-оплаты на сайте.</p>
                     </div>
                 </div>
@@ -114,7 +114,7 @@
                     <div>
                         <label class="field-label" for="customer_name">Имя</label>
                         <input id="customer_name" name="customer_name" type="text" class="field-input" value="{{ old('customer_name', auth()->user()->name ?? '') }}" placeholder="Как к вам обращаться">
-                        <p class="mt-2 text-sm text-slate-400">Например: Игорь, мастерская Иванов или название сервисного центра.</p>
+                        <p class="mt-2 text-sm text-slate-400">Например: Игорь, Иванов Сервис или название мастерской.</p>
                         @error('customer_name')
                             <p class="field-error">{{ $message }}</p>
                         @enderror
@@ -123,7 +123,7 @@
                     <div>
                         <label class="field-label" for="customer_email">Email</label>
                         <input id="customer_email" name="customer_email" type="email" class="field-input" value="{{ old('customer_email', auth()->user()->email ?? '') }}" placeholder="name@example.com">
-                        <p class="mt-2 text-sm text-slate-400">На этот адрес придут данные для входа, когда платеж будет отмечен.</p>
+                        <p class="mt-2 text-sm text-slate-400">На этот адрес придут логин и пароль после подтверждения оплаты.</p>
                         @error('customer_email')
                             <p class="field-error">{{ $message }}</p>
                         @enderror
@@ -152,7 +152,7 @@
                                     <p class="mono text-xs uppercase tracking-[0.22em] text-slate-400">Срок доступа</p>
                                     <p class="mt-2 text-xl font-bold">{{ $slot->label() }}</p>
                                     <p class="mt-3 text-sm font-semibold text-white">{{ number_format($slot->price, 0, ',', ' ') }} RUB</p>
-                                    <p class="mt-3 text-sm leading-7 text-slate-400">После проверки перевода данные для входа будут доступны на странице заказа.</p>
+                                    <p class="mt-3 text-sm leading-7 text-slate-400">После оплаты данные для входа появятся на странице заказа.</p>
                                 </label>
                             @endforeach
                         </div>
@@ -174,13 +174,13 @@
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">Выдача доступа</span>
-                                <span class="summary-value">На сайте и email</span>
+                                <span class="summary-value">На сайте и на почту</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5 text-sm leading-7 text-slate-300">
-                        Реквизиты появятся сразу после создания заказа. Оплата проходит обычным переводом по указанным данным.
+                        Реквизиты появятся сразу после создания заказа. Дальше остаётся только оплатить и отправить чек.
                     </div>
 
                     <button type="submit" class="cta-primary w-full">

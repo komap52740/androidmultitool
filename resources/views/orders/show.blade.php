@@ -61,7 +61,7 @@
                             <div class="order-stage-index">01</div>
                             <div>
                                 <p class="font-semibold text-white">Заказ создан</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">Реквизиты и инструкция для перевода уже доступны ниже на странице.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">Реквизиты и инструкция по оплате уже есть ниже на странице.</p>
                             </div>
                         </div>
                         <div @class([
@@ -71,8 +71,8 @@
                         ])>
                             <div class="order-stage-index">02</div>
                             <div>
-                                <p class="font-semibold text-white">Проверка платежа</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После отправки чека мы отметим перевод, и доступ откроется для этого заказа.</p>
+                                <p class="font-semibold text-white">Ждём подтверждение оплаты</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После отправки чека останется только дождаться подтверждения оплаты.</p>
                             </div>
                         </div>
                         <div @class([
@@ -83,7 +83,7 @@
                             <div class="order-stage-index">03</div>
                             <div>
                                 <p class="font-semibold text-white">Данные для входа</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">Логин и пароль появляются на этой странице и дополнительно отправляются на email.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">Логин и пароль появятся на этой странице и придут на почту.</p>
                             </div>
                         </div>
                     </div>
@@ -138,7 +138,7 @@
                         <span class="eyebrow">Ожидание выдачи</span>
                         <h2 class="mt-4 text-3xl font-extrabold">Данные для входа появятся здесь</h2>
                         <p class="mt-4 text-sm leading-7 text-slate-300">
-                            Когда платеж будет отмечен, эта страница обновится автоматически. Здесь появятся логин, пароль и срок действия доступа. Те же данные отправятся на email {{ $order->customer_email }}.
+                            Когда оплата будет подтверждена, эта страница обновится автоматически. Здесь появятся логин, пароль и срок действия. То же самое отправим на почту {{ $order->customer_email }}.
                         </p>
                     </div>
                 @endif
@@ -208,7 +208,7 @@
                             </div>
                             <div class="step-card">
                                 <p class="mono text-sm text-amber-200">Шаг 3</p>
-                                <p class="mt-2 text-white">После проверки платежа доступ появится на этой странице автоматически.</p>
+                                <p class="mt-2 text-white">После подтверждения оплаты доступ появится на этой странице автоматически.</p>
                             </div>
                         </div>
 
@@ -216,11 +216,11 @@
                             @if ($settings->payment_comment)
                                 <p>Комментарий к переводу: {{ $settings->payment_comment }}</p>
                             @else
-                                <p>После оплаты отправьте чек, чтобы мы быстрее отметили перевод.</p>
+                                <p>После оплаты отправьте чек, чтобы заказ подтвердили быстрее.</p>
                             @endif
 
                             <p class="mt-3 text-amber-100/90">
-                                Эта страница проверяет статус автоматически каждые 15 секунд, пока доступ не будет выдан.
+                                Эта страница обновляет статус автоматически каждые 15 секунд, пока доступ не будет выдан.
                             </p>
 
                             @if ($telegramUrl)
@@ -235,7 +235,7 @@
                         <span class="eyebrow">Статус заказа</span>
                         <h2 class="mt-4 text-2xl font-bold">Доступ уже открыт</h2>
                         <p class="mt-4 text-sm leading-7 text-slate-300">
-                            Данные для входа уже доступны на этой странице. Если письмо не пришло, проверьте папку со спамом или свяжитесь с поддержкой через Telegram {{ $telegramContact }}.
+                            Логин и пароль уже доступны на этой странице. Если письмо не пришло, проверьте папку со спамом или напишите в Telegram {{ $telegramContact }}.
                         </p>
                     </div>
                 @endif

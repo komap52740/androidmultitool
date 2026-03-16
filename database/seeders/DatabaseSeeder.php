@@ -38,8 +38,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'UnlockTool Xiaomi',
                 'slug' => 'unlocktool-xiaomi',
-                'short_description' => 'Аренда готового аккаунта UnlockTool для ремонта, разблокировки и сервисных операций по Xiaomi.',
-                'description' => '<p>UnlockTool Xiaomi подходит для сервисных центров, которым нужен быстрый доступ без подписок и автоматических платёжных шлюзов.</p><p>После подтверждения оплаты система автоматически выдаёт свободный аккаунт и отправляет доступ на email клиента.</p>',
+                'short_description' => 'UnlockTool для Xiaomi на несколько часов, дней или месяц.',
+                'description' => '<p>Подходит, если программа нужна под конкретную работу, а не на постоянной основе.</p><p>После оплаты логин и пароль появятся на странице заказа и придут на почту.</p>',
                 'screenshots' => ['products/unlocktool-xiaomi.svg'],
                 'duration_6_hours' => 6,
                 'price_6_hours' => 0,
@@ -60,8 +60,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'FRP Samsung',
                 'slug' => 'frp-samsung',
-                'short_description' => 'Готовые аккаунты для снятия FRP и сервисных работ по Samsung с ручной оплатой и мгновенной выдачей.',
-                'description' => '<p>FRP Samsung рассчитан на мастерские, которым нужно быстро выдать временный доступ сотруднику или клиенту.</p><p>Покупатель получает реквизиты, отправляет чек в Telegram и после подтверждения получает логин и пароль на email.</p>',
+                'short_description' => 'Доступ к FRP Samsung на нужный срок без подписки.',
+                'description' => '<p>Подходит, если программа нужна на одну работу или на короткий срок.</p><p>Оформляете заказ, оплачиваете по реквизитам и получаете логин с паролем после подтверждения оплаты.</p>',
                 'screenshots' => ['products/frp-samsung.svg'],
                 'duration_6_hours' => 6,
                 'price_6_hours' => 0,
@@ -82,8 +82,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'DFT Pro Huawei',
                 'slug' => 'dft-pro-huawei',
-                'short_description' => 'Помесячная и почасовая аренда DFT Pro для Huawei/Honor с предзагруженными аккаунтами.',
-                'description' => '<p>DFT Pro Huawei даёт сервисному центру доступ к проверенному аккаунту из внутреннего пула.</p><p>Аккаунты добавляются администратором заранее, а выдача и срок действия считаются автоматически.</p>',
+                'short_description' => 'DFT Pro для Huawei и Honor на несколько часов, дней или месяц.',
+                'description' => '<p>Удобно, когда программа нужна время от времени, а не на постоянной основе.</p><p>После оплаты логин и пароль будут на странице заказа и придут на почту.</p>',
                 'screenshots' => ['products/dft-pro-huawei.svg'],
                 'duration_6_hours' => 6,
                 'price_6_hours' => 0,
