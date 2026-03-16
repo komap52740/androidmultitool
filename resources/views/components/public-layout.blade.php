@@ -105,7 +105,7 @@
                             <a href="{{ route('register') }}" class="mobile-nav-link" @click="mobileMenuOpen = false">Регистрация</a>
                         @endauth
                         <div class="muted-panel text-sm text-slate-300">
-                            <p class="font-semibold text-white">Куда отправить чек</p>
+                            <p class="font-semibold text-white">Поддержка</p>
                             <p class="mt-2">{{ $telegramContact }}</p>
                         </div>
                     </div>

@@ -13,7 +13,7 @@
                     Сервисные программы для ремонта телефонов на нужный срок.
                 </h1>
                 <p class="hero-subtitle mt-6 max-w-2xl">
-                    Выбираете программу и срок, оплачиваете переводом, отправляете чек и получаете доступ. Логин и пароль появятся на странице заказа и придут на почту.
+                    Выбираете программу и срок, оплачиваете переводом, загружаете чек на сайте и получаете доступ. Логин и пароль появятся на странице заказа и придут на почту.
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-4">
@@ -72,7 +72,7 @@
                             <div class="order-stage-index">02</div>
                             <div>
                                 <p class="text-base font-semibold text-white">Оплата и чек</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода остаётся отправить чек в Telegram.</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода остаётся загрузить чек на странице заказа.</p>
                             </div>
                         </div>
                         <div class="order-stage">
@@ -168,7 +168,7 @@
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">02</p>
                 <h3 class="mt-4 text-2xl font-bold">Оплата и отправка чека</h3>
-                <p class="mt-3 text-sm leading-7 text-slate-300">После заказа вы увидите сумму, реквизиты и Telegram, куда нужно отправить чек.</p>
+                <p class="mt-3 text-sm leading-7 text-slate-300">После заказа вы увидите сумму, реквизиты и сможете сразу загрузить чек на странице заказа.</p>
             </div>
             <div class="glass-panel p-6">
                 <p class="mono text-sm text-amber-200">03</p>

@@ -3,6 +3,9 @@
     $telegramUsername = ltrim($telegramContact, '@');
     $telegramUrl = filled($telegramUsername) ? 'https://t.me/' . $telegramUsername : null;
     $hasAccount = (bool) $order->account;
+    $hasReceipt = $order->hasPaymentReceipt();
+    $paymentReceiptUrl = $order->paymentReceiptUrl();
+    $paymentReceiptIsImage = $order->paymentReceiptIsImage();
     $isCompleted = $order->status->value === 'completed' || $hasAccount;
     $isPaid = filled($order->paid_at) || in_array($order->status->value, ['paid', 'completed'], true);
 @endphp
@@ -66,19 +69,21 @@
                         </div>
                         <div @class([
                             'order-stage',
-                            'order-stage-complete' => $isPaid,
-                            'order-stage-active' => ! $isPaid,
+                            'order-stage-complete' => $hasReceipt || $isPaid,
+                            'order-stage-active' => ! $hasReceipt,
                         ])>
                             <div class="order-stage-index">02</div>
                             <div>
-                                <p class="font-semibold text-white">Ждём подтверждение оплаты</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После отправки чека останется только дождаться подтверждения оплаты.</p>
+                                <p class="font-semibold text-white">{{ $hasReceipt ? 'Чек загружен' : 'Нужно загрузить чек' }}</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">
+                                    {{ $hasReceipt ? 'Файл уже прикреплён к заказу. Теперь можно дождаться подтверждения оплаты.' : 'После перевода загрузите чек на этой странице, чтобы мы быстрее подтвердили оплату.' }}
+                                </p>
                             </div>
                         </div>
                         <div @class([
                             'order-stage',
                             'order-stage-complete' => $hasAccount,
-                            'order-stage-active' => ! $hasAccount && $isPaid,
+                            'order-stage-active' => ! $hasAccount && $hasReceipt,
                         ])>
                             <div class="order-stage-index">03</div>
                             <div>
@@ -140,6 +145,12 @@
                         <p class="mt-4 text-sm leading-7 text-slate-300">
                             Когда оплата будет подтверждена, эта страница обновится автоматически. Здесь появятся логин, пароль и срок действия. То же самое отправим на почту {{ $order->customer_email }}.
                         </p>
+
+                        @if ($hasReceipt && $order->payment_receipt_uploaded_at)
+                            <p class="mt-4 text-sm text-slate-400">
+                                Чек загружен {{ $order->payment_receipt_uploaded_at->format('d.m.Y H:i') }}.
+                            </p>
+                        @endif
                     </div>
                 @endif
             </div>
@@ -197,6 +208,54 @@
                             </div>
                         </div>
 
+                        <div class="mt-6 rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5">
+                            <div class="flex flex-wrap items-start justify-between gap-4">
+                                <div>
+                                    <p class="text-lg font-semibold text-white">Чек к оплате</p>
+                                    <p class="mt-2 text-sm leading-7 text-slate-300">
+                                        Загрузите фото, скриншот или PDF-файл. После этого чек сразу прикрепится к заказу.
+                                    </p>
+                                </div>
+
+                                @if ($hasReceipt && $order->payment_receipt_uploaded_at)
+                                    <span class="label-chip">
+                                        Загружен {{ $order->payment_receipt_uploaded_at->format('d.m H:i') }}
+                                    </span>
+                                @endif
+                            </div>
+
+                            @if ($hasReceipt && $paymentReceiptUrl)
+                                <div class="mt-4 space-y-4">
+                                    @if ($paymentReceiptIsImage)
+                                        <a href="{{ $paymentReceiptUrl }}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-[1.25rem] border border-white/10">
+                                            <img src="{{ $paymentReceiptUrl }}" alt="Чек {{ $order->order_number }}" class="max-h-[420px] w-full object-contain bg-slate-950/80">
+                                        </a>
+                                    @else
+                                        <a href="{{ $paymentReceiptUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex cta-secondary">
+                                            Открыть загруженный файл
+                                        </a>
+                                    @endif
+                                </div>
+                            @endif
+
+                            <form method="POST" action="{{ route('orders.upload-receipt', $order->public_id) }}" enctype="multipart/form-data" class="mt-5 space-y-4">
+                                @csrf
+
+                                <div>
+                                    <label class="field-label" for="payment_receipt">Файл чека</label>
+                                    <input id="payment_receipt" name="payment_receipt" type="file" class="field-input file:mr-4 file:rounded-full file:border-0 file:bg-amber-400 file:px-4 file:py-2 file:font-semibold file:text-slate-950 hover:file:bg-amber-300" accept=".jpg,.jpeg,.png,.webp,.pdf" required>
+                                    <p class="mt-2 text-sm text-slate-400">Подойдут JPG, PNG, WEBP или PDF до 10 МБ.</p>
+                                    @error('payment_receipt')
+                                        <p class="field-error">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <button type="submit" class="cta-primary">
+                                    {{ $hasReceipt ? 'Загрузить новый чек' : 'Загрузить чек' }}
+                                </button>
+                            </form>
+                        </div>
+
                         <div class="mt-6 grid gap-3">
                             <div class="step-card">
                                 <p class="mono text-sm text-amber-200">Шаг 1</p>
@@ -204,7 +263,7 @@
                             </div>
                             <div class="step-card">
                                 <p class="mono text-sm text-amber-200">Шаг 2</p>
-                                <p class="mt-2 text-white">Отправьте чек и номер заказа {{ $order->order_number }} в Telegram {{ $telegramContact }}.</p>
+                                <p class="mt-2 text-white">Загрузите чек на этой странице. Он прикрепится к заказу {{ $order->order_number }}.</p>
                             </div>
                             <div class="step-card">
                                 <p class="mono text-sm text-amber-200">Шаг 3</p>
@@ -216,7 +275,7 @@
                             @if ($settings->payment_comment)
                                 <p>Комментарий к переводу: {{ $settings->payment_comment }}</p>
                             @else
-                                <p>После оплаты отправьте чек, чтобы заказ подтвердили быстрее.</p>
+                                <p>После оплаты загрузите чек, чтобы заказ подтвердили быстрее.</p>
                             @endif
 
                             <p class="mt-3 text-amber-100/90">
@@ -224,8 +283,8 @@
                             </p>
 
                             @if ($telegramUrl)
-                                <a href="{{ $telegramUrl }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex cta-primary">
-                                    Открыть Telegram
+                                <a href="{{ $telegramUrl }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex cta-secondary">
+                                    Telegram поддержки
                                 </a>
                             @endif
                         </div>
@@ -254,6 +313,10 @@
                         <div class="summary-row">
                             <span class="summary-label">Почта</span>
                             <span class="summary-value">{{ $order->customer_email }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Чек</span>
+                            <span class="summary-value">{{ $hasReceipt ? 'Загружен' : 'Не загружен' }}</span>
                         </div>
                         <div class="summary-row">
                             <span class="summary-label">Срок</span>

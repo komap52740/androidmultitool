@@ -63,7 +63,7 @@
                     </div>
                     <div class="panel-soft">
                         <p class="text-sm text-slate-400">Чек</p>
-                        <p class="mt-3 text-2xl font-extrabold text-white">В Telegram</p>
+                        <p class="mt-3 text-2xl font-extrabold text-white">На сайте</p>
                     </div>
                     <div class="panel-soft">
                         <p class="text-sm text-slate-400">Выдача</p>
@@ -79,7 +79,7 @@
                     <p class="mt-4 text-base leading-8 text-slate-300">{{ $product->short_description }}</p>
 
                     <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="label-chip">Чек в Telegram</span>
+                        <span class="label-chip">Загрузка чека на сайте</span>
                         <span class="label-chip">Доступ после оплаты</span>
                     </div>
 
@@ -93,8 +93,8 @@
                             <span class="summary-value">{{ $slotCount }} вариантов</span>
                         </div>
                         <div class="summary-row">
-                            <span class="summary-label">Чек отправить</span>
-                            <span class="summary-value">{{ $settings->telegram_contact ?: '@unlockrental' }}</span>
+                            <span class="summary-label">Чек</span>
+                            <span class="summary-value">Загружается на странице заказа</span>
                         </div>
                     </div>
                 </div>
@@ -144,8 +144,8 @@
                         <div class="order-stage order-stage-active">
                             <div class="order-stage-index">02</div>
                             <div>
-                                <p class="font-semibold text-white">Отправка чека</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода отправляете чек в Telegram {{ $settings->telegram_contact ?: '@unlockrental' }}.</p>
+                                <p class="font-semibold text-white">Загрузка чека</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода загружаете чек прямо на странице заказа.</p>
                             </div>
                         </div>
                         <div class="order-stage">

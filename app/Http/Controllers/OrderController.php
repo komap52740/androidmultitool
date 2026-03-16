@@ -14,6 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class OrderController extends Controller
@@ -77,7 +78,36 @@ class OrderController extends Controller
 
         return redirect()
             ->route('orders.show', $order->public_id)
-            ->with('status', 'Заказ создан. Оплатите его по реквизитам ниже и отправьте чек в Telegram.');
+            ->with('status', 'Заказ создан. Оплатите его по реквизитам ниже и загрузите чек на странице заказа.');
+    }
+
+    public function uploadReceipt(
+        Order $order,
+        Request $request,
+        TelegramNotificationService $telegramNotificationService,
+    ): RedirectResponse {
+        $validated = $request->validate([
+            'payment_receipt' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:10240'],
+        ], attributes: [
+            'payment_receipt' => 'чек',
+        ]);
+
+        if (filled($order->payment_receipt_path)) {
+            Storage::disk('public')->delete($order->payment_receipt_path);
+        }
+
+        $path = $validated['payment_receipt']->store('payment-receipts', 'public');
+
+        $order->forceFill([
+            'payment_receipt_path' => $path,
+            'payment_receipt_uploaded_at' => now(),
+        ])->save();
+
+        $telegramNotificationService->sendReceiptUploadedNotification($order->fresh(['product']));
+
+        return redirect()
+            ->route('orders.show', $order->public_id)
+            ->with('status', 'Чек загружен. Теперь можно дождаться подтверждения оплаты.');
     }
 
     public function show(Order $order): View

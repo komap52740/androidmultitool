@@ -65,8 +65,8 @@
                         <div class="order-stage order-stage-active">
                             <div class="order-stage-index">02</div>
                             <div>
-                                <p class="font-semibold text-white">Чек нужно отправить в Telegram</p>
-                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода отправьте чек в {{ $settings->telegram_contact ?: '@unlockrental' }}.</p>
+                                <p class="font-semibold text-white">Загрузите чек на сайте</p>
+                                <p class="mt-1 text-sm leading-7 text-slate-300">После перевода откроется страница заказа, где можно сразу загрузить чек.</p>
                             </div>
                         </div>
                         <div class="order-stage">
@@ -169,8 +169,8 @@
                                 <span class="summary-value">Реквизиты и сумма к оплате</span>
                             </div>
                             <div class="summary-row">
-                                <span class="summary-label">Отправка чека</span>
-                                <span class="summary-value">{{ $settings->telegram_contact ?: '@unlockrental' }}</span>
+                                <span class="summary-label">Чек</span>
+                                <span class="summary-value">Загрузка на странице заказа</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">Выдача доступа</span>
@@ -180,7 +180,7 @@
                     </div>
 
                     <div class="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5 text-sm leading-7 text-slate-300">
-                        После заказа откроется страница с суммой, реквизитами и номером заказа. Дальше останется оплатить и отправить чек.
+                        После заказа откроется страница с суммой, реквизитами и формой загрузки чека. Дальше останется оплатить и прикрепить файл.
                     </div>
 
                     <button type="submit" class="cta-primary w-full">

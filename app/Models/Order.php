@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Order extends Model
@@ -32,6 +33,8 @@ class Order extends Model
         'period_duration_unit',
         'period_duration_hours',
         'amount',
+        'payment_receipt_path',
+        'payment_receipt_uploaded_at',
         'status',
         'paid_at',
         'completed_at',
@@ -45,6 +48,7 @@ class Order extends Model
             'period_duration_value' => 'integer',
             'period_duration_unit' => DurationUnit::class,
             'period_duration_hours' => 'integer',
+            'payment_receipt_uploaded_at' => 'datetime',
             'status' => OrderStatus::class,
             'paid_at' => 'datetime',
             'completed_at' => 'datetime',
@@ -60,6 +64,12 @@ class Order extends Model
         });
 
         static::saving(function (self $order): void {
+            if ($order->isDirty('payment_receipt_path')) {
+                $order->payment_receipt_uploaded_at = filled($order->payment_receipt_path)
+                    ? ($order->payment_receipt_uploaded_at ?? now())
+                    : null;
+            }
+
             $shouldRefreshSnapshot = filled($order->product_slot_id)
                 && (
                     blank($order->period_label)
@@ -207,5 +217,33 @@ class Order extends Model
     public function calculateAccessExpiresAt(?Carbon $from = null): Carbon
     {
         return $this->periodDurationUnit()->addTo($from ?? now(), $this->periodDurationValue());
+    }
+
+    public function hasPaymentReceipt(): bool
+    {
+        return filled($this->payment_receipt_path);
+    }
+
+    public function paymentReceiptUrl(): ?string
+    {
+        if (! $this->hasPaymentReceipt()) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($this->payment_receipt_path);
+    }
+
+    public function paymentReceiptFilename(): ?string
+    {
+        return $this->hasPaymentReceipt()
+            ? basename((string) $this->payment_receipt_path)
+            : null;
+    }
+
+    public function paymentReceiptIsImage(): bool
+    {
+        $extension = Str::lower(pathinfo((string) $this->payment_receipt_path, PATHINFO_EXTENSION));
+
+        return in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true);
     }
 }

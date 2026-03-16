@@ -22,6 +22,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\HtmlString;
 use RuntimeException;
 use Throwable;
 
@@ -128,6 +129,36 @@ class OrderResource extends Resource
                     ->label('Выданный аккаунт')
                     ->content(fn (?Order $record): string => $record?->account?->username ?? 'Не выдан')
                     ->visibleOn('edit'),
+                Placeholder::make('payment_receipt_preview')
+                    ->label('Чек от клиента')
+                    ->content(function (?Order $record): HtmlString|string {
+                        if (! $record?->hasPaymentReceipt()) {
+                            return 'Чек ещё не загружен';
+                        }
+
+                        $url = e($record->paymentReceiptUrl());
+                        $filename = e($record->paymentReceiptFilename() ?? 'receipt');
+                        $uploadedAt = e($record->payment_receipt_uploaded_at?->format('d.m.Y H:i') ?? 'только что');
+
+                        if ($record->paymentReceiptIsImage()) {
+                            return new HtmlString(
+                                "<div class='space-y-3'>"
+                                . "<p class='text-sm text-gray-500'>Загружен: {$uploadedAt}</p>"
+                                . "<a href='{$url}' target='_blank' class='text-primary-600 underline'>Открыть чек</a>"
+                                . "<img src='{$url}' alt='Чек {$filename}' class='max-h-80 rounded-xl border border-gray-200'>"
+                                . '</div>'
+                            );
+                        }
+
+                        return new HtmlString(
+                            "<div class='space-y-3'>"
+                            . "<p class='text-sm text-gray-500'>Загружен: {$uploadedAt}</p>"
+                            . "<a href='{$url}' target='_blank' class='text-primary-600 underline'>Открыть файл {$filename}</a>"
+                            . '</div>'
+                        );
+                    })
+                    ->visibleOn('edit')
+                    ->columnSpanFull(),
                 DateTimePicker::make('paid_at')
                     ->label('Оплачен в')
                     ->seconds(false),
@@ -159,6 +190,11 @@ class OrderResource extends Resource
                 TextColumn::make('customer_email')
                     ->label('Email')
                     ->searchable(),
+                TextColumn::make('payment_receipt_uploaded_at')
+                    ->label('Чек')
+                    ->state(fn (Order $record): string => $record->hasPaymentReceipt() ? 'Загружен' : 'Не загружен')
+                    ->badge()
+                    ->color(fn (Order $record): string => $record->hasPaymentReceipt() ? 'success' : 'gray'),
                 TextColumn::make('period_label')
                     ->label('Срок')
                     ->state(fn (Order $record): string => $record->periodLabel()),
@@ -185,6 +221,11 @@ class OrderResource extends Resource
                     ->options(OrderStatus::options()),
             ])
             ->actions([
+                Tables\Actions\Action::make('viewReceipt')
+                    ->label('Открыть чек')
+                    ->icon('heroicon-o-paper-clip')
+                    ->visible(fn (Order $record): bool => $record->hasPaymentReceipt())
+                    ->url(fn (Order $record): string => $record->paymentReceiptUrl() ?? '#', shouldOpenInNewTab: true),
                 Tables\Actions\Action::make('confirmPayment')
                     ->label('Подтвердить оплату')
                     ->icon('heroicon-o-check-badge')
