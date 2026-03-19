@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 # coverage
 /coverage
+
+# typescript
+*.tsbuildinfo
