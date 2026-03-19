@@ -2,14 +2,13 @@ import { NextResponse } from "next/server";
 
 import { createOrder, createOrderSchema } from "@/lib/orders";
 import { isDatabaseConfigured } from "@/lib/prisma";
+import { getSiteOrigin } from "@/lib/site-config";
 
 export async function POST(request: Request) {
   const formData = await request.formData();
   const productSlug = String(formData.get("productSlug") || "");
-  const fallbackUrl = new URL(
-    productSlug ? `/checkout/${productSlug}` : "/catalog",
-    request.url,
-  );
+  const siteOrigin = getSiteOrigin();
+  const fallbackUrl = new URL(productSlug ? `/checkout/${productSlug}` : "/catalog", siteOrigin);
 
   if (!isDatabaseConfigured) {
     fallbackUrl.searchParams.set("error", "storage-disabled");
@@ -31,7 +30,7 @@ export async function POST(request: Request) {
 
   try {
     const order = await createOrder(parsed.data);
-    return NextResponse.redirect(new URL(`/order/${order.orderNumber}`, request.url), {
+    return NextResponse.redirect(new URL(`/order/${order.orderNumber}`, siteOrigin), {
       status: 303,
     });
   } catch (error) {
