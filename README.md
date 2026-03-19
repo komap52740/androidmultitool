@@ -1,165 +1,116 @@
-# UnlockRental
+# AMT Rental
 
-MVP веб-сайта для аренды сервисных программ по ремонту телефонов. Проект собран на `Laravel 11`, `FilamentPHP 3`, `MySQL`, `Tailwind CSS`, `Alpine.js` и `Laravel Breeze`.
+Next.js storefront для аренды сервисных аккаунтов Android Multi Tool, UnlockFRP, Chimera Tool и UnlockTool.
 
-## Что реализовано
+## Что уже доведено до production-baseline
 
-- Публичная витрина на русском языке: главная, каталог, карточка товара, оформление заказа, страница заказа.
-- Ручная оплата по реквизитам: карта, ФИО, банк, СБП и комментарий редактируются в админке.
-- Предзагруженные аккаунты в базе: `Product -> Account -> Order`.
-- Автоматическая выдача аккаунта после подтверждения оплаты в Filament.
-- Email-уведомления покупателю: письмо о создании заказа и письмо с логином/паролем.
-- CSV bulk import аккаунтов через `Filament ImportAction`.
-- API проверки лицензии: `GET /api/license/check`.
-- Статистика в админке: активные аккаунты, заказы за сегодня/неделю, ожидающие оплату.
-- Сидеры с 3 тестовыми продуктами, 10 аккаунтами и администратором.
+- Публичные страницы: главная, каталог, страница продукта, checkout, страница заказа.
+- SEO-контур: `metadata`, `robots`, `sitemap`, `manifest`, Open Graph images, JSON-LD.
+- Data layer на Prisma с fallback на демо-каталог, чтобы проект собирался даже без БД.
+- `api/health` для smoke-check после деплоя.
+- `Dockerfile`, `.env.example`, CI workflow и standalone build.
+- Seed для продуктов, тарифов и тестовых пользователей.
 
-## Основные сущности
+## Что сознательно не трогалось
 
-- `Product`: название, slug, описание, скриншоты, цены на 4 периода.
-- `Account`: логин, пароль, статус, срок действия, связь с заказом.
-- `Order`: номер заказа, email клиента, период, сумма, статус, выданный аккаунт.
-- `Setting`: платежные реквизиты, Telegram, support email, параметры уведомлений.
+- Безопасность, hardening и auth-flow.
+- RBAC, rate limiting, CSP, загрузка чеков, защита админки.
+- Полноценный кабинет и backoffice: маршруты оставлены как точки расширения.
 
-## Структура проекта
+## Стек
 
-```text
-app/
-  Enums/
-  Filament/
-    Imports/
-    Pages/
-    Resources/
-    Widgets/
-  Http/Controllers/
-  Mail/
-  Models/
-  Services/
-database/
-  factories/
-  migrations/
-  seeders/
-public/
-  products/
-resources/views/
-  auth/
-  components/
-  emails/
-  filament/
-  orders/
-  products/
-routes/
-  web.php
-  api.php
-```
+- Next.js 15 + App Router + TypeScript
+- Tailwind CSS
+- Prisma + PostgreSQL
+- Zod
+- Lucide React
 
-## Установка и запуск
-
-1. Установите зависимости:
+## Быстрый старт
 
 ```bash
-composer install
 npm install
-```
-
-2. Подготовьте окружение:
-
-```bash
 cp .env.example .env
-php artisan key:generate
 ```
 
-3. Укажите в `.env` MySQL-доступы:
+Заполните минимум:
 
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=unlockrental
-DB_USERNAME=unlockrental
-DB_PASSWORD=secret
-```
+- `NEXT_PUBLIC_APP_URL`
+- `DATABASE_URL`
+- `NEXT_PUBLIC_SBP_PHONE`
+- `NEXT_PUBLIC_CARD_NUMBER`
+- `NEXT_PUBLIC_CARD_HOLDER`
+- `NEXT_PUBLIC_BANK_NAME`
+- `NEXT_PUBLIC_USDT_ADDRESS`
 
-4. Создайте симлинк для публичных файлов и накатите базу:
+Опционально:
+
+- `NEXT_PUBLIC_TELEGRAM_URL`
+- `NEXT_PUBLIC_SUPPORT_EMAIL`
+- `NEXT_PUBLIC_YANDEX_METRIKA_ID`
+- `NEXT_PUBLIC_GA_ID`
+
+## Локальный запуск
 
 ```bash
-php artisan storage:link
-php artisan migrate --seed
+npm run dev
 ```
 
-5. Соберите фронтенд и запустите проект:
+Приложение поднимется на `http://localhost:3000`.
+
+## Подготовка базы
+
+```bash
+npm run db:push
+npm run db:seed
+```
+
+Seed создает:
+
+- продукты: Android Multi Tool, UnlockFRP, Chimera Tool, UnlockTool
+- тарифы для каждого продукта
+- admin: `admin@androidmultitool.ru` / `admin123`
+- test user: `test@example.com` / `user123`
+
+## Проверки перед деплоем
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Production запуск
+
+Через Node:
 
 ```bash
 npm run build
-php artisan serve
+npm run start
 ```
 
-6. Для `Filament ImportAction` запустите worker:
+Через Docker:
 
 ```bash
-php artisan queue:work
+docker build -t amt-rental .
+docker run --env-file .env -p 3000:3000 amt-rental
 ```
 
-## Тестовые доступы
+## Полезные маршруты
 
-- Админка: `/admin`
-- Email: `admin@unlockrental.ru`
-- Пароль: `Admin12345!`
+- `/` — главная
+- `/catalog` — каталог
+- `/product/[slug]` — карточка продукта
+- `/checkout/[slug]` — оформление заказа
+- `/order/[orderNumber]` — статус заказа
+- `/api/health` — health-check
+- `/sitemap.xml` — sitemap
+- `/robots.txt` — robots
 
-## CSV импорт аккаунтов
+## Статус текущего scope
 
-В админке откройте `Аккаунты -> Импорт CSV`, выберите продукт и загрузите CSV-файл.
+Эта итерация делает проект сборочным, деплоимым и пригодным для индексации. Если следующий шаг нужен именно "до полного продакшена", логично продолжать уже по слоям:
 
-Минимальный формат:
-
-```csv
-username,password
-unlock_demo_1,Secret123!
-unlock_demo_2,Secret123!
-```
-
-## Ручная выдача после оплаты
-
-1. Клиент создаёт заказ на сайте.
-2. Сайт показывает сумму и реквизиты.
-3. Клиент отправляет чек в Telegram.
-4. Админ в `Заказы` нажимает `Подтвердить оплату`.
-5. Система находит первый свободный аккаунт, выставляет `expires_at`, меняет статус и отправляет письмо клиенту.
-
-## API проверки лицензии
-
-```http
-GET /api/license/check?username=unlock_demo_1&password=Secret123!
-```
-
-Ответ:
-
-```json
-{
-  "active": true,
-  "expires_at": "2026-04-01 15:00",
-  "product": "UnlockTool Xiaomi"
-}
-```
-
-Дополнительно можно передавать `email`, чтобы сверять аккаунт с email покупателя:
-
-```http
-GET /api/license/check?username=unlock_demo_1&password=Secret123!&email=client@example.com
-```
-
-## Полезные команды
-
-```bash
-php artisan migrate:fresh --seed
-php artisan test
-php artisan queue:work
-php artisan serve
-```
-
-## Что проверить после деплоя
-
-- Настроить SMTP в `.env`.
-- Проверить сохранение скриншотов и работу `storage:link`.
-- Открыть `/admin`, обновить реквизиты и Telegram.
-- Протестировать создание заказа, подтверждение оплаты и письмо с доступом.
+1. авторизация и закрытие сервисных разделов
+2. админский workflow для заказов
+3. загрузка чеков и файловое хранилище
+4. операционное логирование и мониторинг
